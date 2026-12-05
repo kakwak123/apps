@@ -51,6 +51,10 @@ Privacy questions and deletion requests: [kakwakbusiness@gmail.com](mailto:kakwa
 
 ---
 
+import Link from '@docusaurus/Link'
+
+<Link id="개인정보-처리방침" style={{scrollMarginTop: 'calc(var(--ifm-navbar-height) + 0.5rem)'}} />
+
 # 개인정보 처리방침
 
 최종 수정일: 2026년 11월 21일. 가왕각(SingK)은 Kakwak이 운영해요.

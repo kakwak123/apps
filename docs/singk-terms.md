@@ -45,6 +45,10 @@ We may update these terms and will change the date above. If you keep using the 
 
 ---
 
+import Link from '@docusaurus/Link'
+
+<Link id="이용약관" style={{scrollMarginTop: 'calc(var(--ifm-navbar-height) + 0.5rem)'}} />
+
 # 이용약관
 
 최종 수정일: 2026년 11월 21일. 가왕각(SingK)은 Kakwak이 운영해요. 앱을 사용하면 이 약관에 동의하는 거예요.

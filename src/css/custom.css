@@ -1,4 +1,33 @@
+/* Fonts are bundled with the site, so no page asks a font service for anything. */
+@import '@fontsource-variable/bricolage-grotesque/opsz.css';
+@import '@fontsource/ibm-plex-sans-kr/400.css';
+@import '@fontsource/ibm-plex-sans-kr/500.css';
+@import '@fontsource/ibm-plex-sans-kr/700.css';
+
 :root {
+  /* Paper and ink: neutrals tinted toward the green. */
+  --paper: #edf1ee;
+  --paper-2: #e2e9e4;
+  --rule: #c9d4cd;
+  --rule-strong: #9fb0a8;
+  --ink: #14211f;
+  --ink-2: #2b3b37;
+  --ink-3: #4b5c57;
+  --green: #0f5c52;
+  /* The one accent. Used for the logo mark, text selection and link hover only. */
+  --mark: #f2c94c;
+
+  --font-display: 'Bricolage Grotesque Variable', 'IBM Plex Sans KR', system-ui, sans-serif;
+  --page-width: 1200px;
+  --gutter: clamp(16px, 4vw, 40px);
+
+  /* Type scale, ratio 1.25 on a 17px body. */
+  --step--1: 0.8235rem;
+  --step-0: 1rem;
+  --step-1: 1.1765rem;
+  --step-2: 1.5294rem;
+  --step-3: 1.9412rem;
+
   --ifm-color-primary: #0f5c52;
   --ifm-color-primary-dark: #0d534a;
   --ifm-color-primary-darker: #0d4e46;
@@ -6,59 +35,505 @@
   --ifm-color-primary-light: #11655a;
   --ifm-color-primary-lighter: #126a5e;
   --ifm-color-primary-lightest: #15786b;
-  --ifm-background-color: #edf1ee;
-  --ifm-background-surface-color: #edf1ee;
-  --ifm-navbar-background-color: #edf1ee;
-  --ifm-footer-background-color: #edf1ee;
-  --ifm-font-color-base: #233330;
-  --ifm-heading-color: #14211f;
-  --ifm-toc-border-color: #cfd8d3;
-  --ifm-hr-border-color: #cfd8d3;
-  --ifm-table-border-color: #bdc9c3;
-  --ifm-table-stripe-background: #e4eae6;
+  --ifm-background-color: var(--paper);
+  --ifm-background-surface-color: var(--paper);
+  --ifm-navbar-background-color: var(--paper);
+  --ifm-footer-background-color: var(--paper);
+  --ifm-font-color-base: var(--ink-2);
+  --ifm-heading-color: var(--ink);
+  --ifm-toc-border-color: var(--rule);
+  --ifm-hr-border-color: var(--rule);
+  --ifm-table-border-color: var(--rule);
   --ifm-font-family-base: 'IBM Plex Sans KR', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --ifm-heading-font-family: 'Bricolage Grotesque', 'IBM Plex Sans KR', sans-serif;
-  --ifm-line-height-base: 1.7;
-  --ifm-global-radius: 3px;
+  --ifm-heading-font-family: var(--font-display);
+  --ifm-font-size-base: 106.25%;
+  --ifm-line-height-base: 1.65;
+  --ifm-heading-line-height: 1.15;
+  --ifm-global-radius: 2px;
+  --ifm-container-width: var(--page-width);
+  --ifm-container-width-xl: var(--page-width);
+  --ifm-navbar-height: 64px;
+  --ifm-navbar-padding-horizontal: 0;
+  --ifm-navbar-link-color: var(--ink-2);
+  --ifm-navbar-link-hover-color: var(--ink);
+  --ifm-link-color: var(--green);
+  --ifm-link-hover-color: var(--ink);
+  --ifm-list-item-margin: 0.4rem;
+  --ifm-toc-link-color: var(--ink-3);
+  --ifm-footer-link-color: var(--ink-2);
+  --ifm-footer-link-hover-color: var(--ink);
+  --ifm-footer-title-color: var(--ink-3);
+  --ifm-menu-color: var(--ink-2);
+  --ifm-menu-color-background-active: var(--paper-2);
+  --ifm-menu-color-background-hover: var(--paper-2);
 }
 
 body {
-  background: #edf1ee;
+  background: var(--paper);
 }
+
+/* The app bands reach the viewport edges; clip the scrollbar's width of overhang. */
+#__docusaurus {
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--mark);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Navbar ---------- */
 
 .navbar {
   box-shadow: none;
-  border-bottom: 1px solid #cfd8d3;
+  border-bottom: 1px solid var(--rule);
+}
+
+.navbar__inner {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.navbar__brand {
+  gap: 10px;
+  margin-right: 28px;
+}
+
+.navbar__logo {
+  width: 26px;
+  height: 26px;
+  margin-right: 0;
 }
 
 .navbar__title {
-  font-family: 'Bricolage Grotesque', sans-serif;
+  font-family: var(--font-display);
   font-weight: 800;
-  font-size: 20px;
+  font-size: 21px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
 }
 
-.footer {
-  border-top: 1px solid #cfd8d3;
+.navbar__link {
+  font-size: var(--step--1);
+  font-weight: 500;
 }
 
-.footer__copyright {
-  color: #40504b;
-  font-size: 14px;
+.navbar__item {
+  padding: 6px 10px;
 }
 
-.markdown h1:first-child,
-.markdown > header > h1 {
+.navbar__link--active {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+
+.navbar__toggle {
+  margin-right: 12px;
+  color: var(--ink);
+}
+
+.navbar-sidebar {
+  background: var(--paper);
+  box-shadow: none;
+  border-right: 1px solid var(--rule-strong);
+}
+
+.navbar-sidebar__brand {
+  box-shadow: none;
+  border-bottom: 1px solid var(--rule);
+  padding: 0 var(--gutter);
+}
+
+.navbar-sidebar .menu__link {
+  min-height: 48px;
+  align-items: center;
+  font-size: var(--step-1);
+  font-weight: 500;
+  border-radius: 0;
+}
+
+.navbar-sidebar .menu__link--active {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* ---------- Pages written in docs/ ---------- */
+
+/* Without a sidebar the theme still holds back 30px for its collapse rail. */
+main[class*='docMainContainer'] {
+  max-width: 100% !important;
+}
+
+main[class*='docMainContainer'] > .container {
+  padding: 0 var(--gutter) 72px !important;
+}
+
+/* Docusaurus caps the text column at 75% when a contents list sits beside it. */
+div[class*='docItemCol'] {
+  max-width: none !important;
+}
+
+.markdown {
+  --ifm-h2-font-size: var(--step-2);
+  --ifm-h3-font-size: var(--step-1);
+  --ifm-heading-margin-bottom: 0.6rem;
+  --ifm-leading: 1.1rem;
+}
+
+/* Plain pages (privacy, support, policies): one readable column. */
+.markdown > * {
+  max-width: 66ch;
+}
+
+.markdown > header:first-child {
+  max-width: none;
+  margin-bottom: 36px;
+  padding: 48px 0 28px;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.markdown > header:first-child h1 {
+  margin: 0;
   font-weight: 800;
-  letter-spacing: -0.02em;
-  --ifm-h1-font-size: 2.75rem;
+  font-size: clamp(36px, 6vw, 60px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+.markdown h2 {
+  margin-top: 2.6rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .markdown a {
   text-decoration: underline;
+  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 
-.menu__link {
-  min-height: 40px;
-  align-items: center;
+.markdown a:hover {
+  background: var(--mark);
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+
+.markdown a:active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.markdown ul {
+  padding-left: 1.15rem;
+}
+
+.markdown li::marker {
+  color: var(--rule-strong);
+}
+
+.markdown hr {
+  max-width: none;
+  height: 1px;
+  margin: 56px 0 0;
+  background: var(--rule-strong);
+}
+
+/* A second-language copy of a policy starts under the rule like a new page. */
+.markdown hr + h1,
+.markdown hr + h2 {
+  margin-top: 40px;
+}
+
+.markdown table {
+  display: table;
+  width: 100%;
+  max-width: 760px;
+  margin-bottom: 2rem;
+  border-collapse: collapse;
+  font-size: var(--step--1);
+  font-variant-numeric: tabular-nums;
+}
+
+.markdown table th,
+.markdown table td {
+  padding: 12px 16px 12px 0;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.markdown table thead tr {
+  border: 0;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.markdown table th {
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.markdown table tr,
+.markdown table thead tr {
+  background: none;
+}
+
+.markdown table tr {
+  border: 0;
+}
+
+.markdown table td:first-child {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* On a phone the legal table becomes one block per app. */
+@media (max-width: 560px) {
+  .markdown table thead {
+    display: none;
+  }
+
+  .markdown table,
+  .markdown table tbody,
+  .markdown table tr,
+  .markdown table td {
+    display: block;
+  }
+
+  .markdown table tr {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .markdown table td {
+    padding: 2px 0;
+    border: 0;
+  }
+}
+
+/* ---------- App pages: hero band, then text with a status column ---------- */
+
+.markdown:has(> .appAside) > * {
+  max-width: 62ch;
+}
+
+.markdown > .appHero {
+  max-width: none;
+}
+
+.markdown > .appAside {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 3px solid var(--ink);
+}
+
+.appAside h2 {
+  margin: 0 0 0.5rem;
+  font-family: var(--ifm-font-family-base);
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink-3);
+}
+
+.appAside h2 ~ h2 {
+  margin-top: 2rem;
+}
+
+.appAside p:first-of-type strong {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.appAside ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.appAside li {
+  margin: 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.appAside li a {
+  display: block;
+  padding: 10px 0;
+}
+
+@media (min-width: 900px) {
+  .markdown:has(> .appAside) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    column-gap: 72px;
+    align-items: start;
+  }
+
+  .markdown:has(> .appAside) > * {
+    grid-column: 1;
+  }
+
+  .markdown > .appHero {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    max-width: none;
+  }
+
+  .markdown > .appAside {
+    grid-column: 2;
+    grid-row: 2 / span 12;
+    margin-top: 0;
+  }
+
+  .markdown:has(> .appAside) > h2:first-of-type {
+    margin-top: 0;
+  }
+}
+
+/* ---------- Contents list on long pages ---------- */
+
+.theme-doc-toc-desktop {
+  top: calc(var(--ifm-navbar-height) + 48px) !important;
+}
+
+.table-of-contents {
+  font-size: var(--step--1);
+}
+
+.table-of-contents__link--active {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.theme-doc-toc-mobile {
+  margin: 24px 0 0;
+  background: none;
+  border: 1px solid var(--rule-strong);
+  border-radius: 0;
+}
+
+/* ---------- Page that isn't there ---------- */
+
+.notFound {
+  padding: 72px var(--gutter) 96px;
+}
+
+.notFound h1 {
+  max-width: 14ch;
+  margin-bottom: 24px;
+  font-weight: 800;
+  font-size: clamp(36px, 6vw, 60px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+.notFound p {
+  max-width: 52ch;
+}
+
+.notFound ul {
+  max-width: 420px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.notFound li {
+  margin: 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.notFound li a {
+  display: block;
+  padding: 12px 0;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.notFound a:hover {
+  background: var(--mark);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  padding: 40px 0 48px;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.footer > .container {
+  padding: 0 var(--gutter);
+}
+
+.footer__links {
+  margin-bottom: 28px;
+}
+
+.footer__col {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 220px;
+  max-width: none;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 560px) {
+  .footer__col {
+    flex-basis: 100%;
+  }
+}
+
+.footer__title {
+  margin-bottom: 8px;
+  font-family: var(--ifm-font-family-base);
+  font-size: var(--step--1);
+  font-weight: 500;
+}
+
+.footer__item {
+  font-size: var(--step--1);
+  line-height: 2;
+}
+
+.footer__link-item:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer__bottom {
+  text-align: left;
+}
+
+.footer__copyright {
+  max-width: 60ch;
+  color: var(--ink-3);
+  font-size: var(--step--1);
 }

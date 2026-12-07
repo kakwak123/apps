@@ -1,0 +1,86 @@
+/* The band runs edge to edge while its content stays on the page grid:
+   pull the box out to the viewport edges, then pad it back in by the same amount. */
+.hero {
+  display: grid;
+  gap: 24px;
+  margin: 0 calc(50% - 50vw) 40px;
+  padding: 40px calc(50vw - 50%) 36px;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.copy {
+  min-width: 0;
+}
+
+.name {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(40px, 8vw, 88px);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: var(--name);
+}
+
+.alt {
+  margin-left: 0.32em;
+  font-family: var(--ifm-font-family-base);
+  font-weight: 500;
+  font-size: 0.34em;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.lede {
+  max-width: 60ch;
+  font-size: var(--step-1);
+  line-height: 1.55;
+}
+
+.lede p {
+  margin: 0;
+}
+
+.lede p + p {
+  margin-top: 0.6em;
+}
+
+.status {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 20px 0 0;
+  font-size: var(--step--1);
+  font-weight: 700;
+  color: var(--name);
+}
+
+.status::before {
+  content: '';
+  flex: none;
+  width: 9px;
+  height: 9px;
+  background: currentColor;
+}
+
+.motif {
+  width: 124px;
+  height: auto;
+  color: var(--name);
+}
+
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    column-gap: 48px;
+    margin-bottom: 56px;
+    padding-top: 64px;
+    padding-bottom: 52px;
+  }
+
+  .motif {
+    width: 208px;
+  }
+}

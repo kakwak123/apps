@@ -15,22 +15,12 @@ const config: Config = {
   onBrokenAnchors: 'throw',
   markdown: { hooks: { onBrokenMarkdownLinks: 'throw' } },
   i18n: { defaultLocale: 'en', locales: ['en'] },
-  headTags: [
-    { tagName: 'link', attributes: { rel: 'preconnect', href: 'https://fonts.googleapis.com' } },
-    { tagName: 'link', attributes: { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: 'anonymous' } },
-    {
-      tagName: 'link',
-      attributes: {
-        rel: 'stylesheet',
-        href: 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap',
-      },
-    },
-  ],
   presets: [
     [
       'classic',
       {
-        docs: { sidebarPath: './sidebars.ts', routeBasePath: '/' },
+        // No sidebar: seven pages fit in the navbar and footer.
+        docs: { sidebarPath: false, routeBasePath: '/', breadcrumbs: false },
         blog: false,
         theme: { customCss: './src/css/custom.css' },
       } satisfies Preset.Options,
@@ -39,7 +29,8 @@ const config: Config = {
   themeConfig: {
     colorMode: { defaultMode: 'light', disableSwitch: true, respectPrefersColorScheme: false },
     navbar: {
-      title: 'Kakwak Apps',
+      title: 'Kakwak',
+      logo: { alt: '', src: 'img/favicon.svg', width: 26, height: 26 },
       items: [
         { to: '/singk', label: 'SingK', position: 'left' },
         { to: '/bucket', label: 'Fishing Bucket', position: 'left' },
@@ -50,6 +41,28 @@ const config: Config = {
     },
     footer: {
       style: 'light',
+      links: [
+        {
+          title: 'Apps',
+          items: [
+            { label: 'SingK', to: '/singk' },
+            { label: 'Fishing Bucket', to: '/bucket' },
+            { label: 'Tile Floor Designer', to: '/tile-designer' },
+          ],
+        },
+        {
+          title: 'Fine print',
+          items: [
+            { label: 'Privacy', to: '/privacy' },
+            { label: 'SingK privacy policy', to: '/singk-privacy' },
+            { label: 'SingK terms of service', to: '/singk-terms' },
+          ],
+        },
+        {
+          title: 'Help',
+          items: [{ label: 'Support', to: '/support' }],
+        },
+      ],
       copyright: 'Kakwak. These apps are still in development and plans can change.',
     },
     prism: { theme: prismThemes.github },

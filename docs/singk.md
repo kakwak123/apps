@@ -1,11 +1,15 @@
 ---
 title: SingK (가왕각)
 slug: /singk
+hide_title: true
+hide_table_of_contents: true
 ---
 
-# SingK (가왕각)
+<AppHero slug="singk">
 
 Sing a song and find out how good it really sounds. SingK listens to your recording and shows which of eight tiers your voice is at, from beginner up to star singer.
+
+</AppHero>
 
 ## What it does
 
@@ -17,6 +21,8 @@ Sing a song and find out how good it really sounds. SingK listens to your record
 
 Scores are an AI estimate. They can change with your recording conditions and don't replace a teacher's opinion.
 
+<Aside>
+
 ## Where it's up to
 
 **Getting ready for Android testing.** The app runs on a real phone. Before release it still needs a public server, a closed test on Google Play and a final review. iOS comes after Android.
@@ -27,3 +33,5 @@ Scores are an AI estimate. They can change with your recording conditions and do
 - [Privacy policy](./singk-privacy.md)
 - [Terms of service](./singk-terms.md)
 - [Support](./support.md)
+
+</Aside>

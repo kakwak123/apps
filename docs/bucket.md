@@ -1,13 +1,17 @@
 ---
 title: Fishing Bucket
 slug: /bucket
+hide_title: true
+hide_table_of_contents: true
 ---
 
-# Fishing Bucket
+<AppHero slug="bucket">
 
 For Australians who fish from the shore. Not from a boat, and not for fish: for squid, cuttlefish, crabs, prawns and yabbies, the things you can walk to a pier or a sandflat and take home in a bucket.
 
 It answers one question: when should I go, where, and what should I use?
+
+</AppHero>
 
 ## What it does
 
@@ -18,6 +22,8 @@ It answers one question: when should I go, where, and what should I use?
 
 Always check your state's current fishing rules before you keep a catch.
 
+<Aside>
+
 ## Where it's up to
 
 **In development.** It hasn't been published yet.
@@ -26,3 +32,5 @@ Always check your state's current fishing rules before you keep a catch.
 
 - [Privacy](./privacy.md)
 - [Support](./support.md)
+
+</Aside>

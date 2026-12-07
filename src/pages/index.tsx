@@ -2,6 +2,7 @@ import Link from '@docusaurus/Link'
 import Layout from '@theme/Layout'
 import type { CSSProperties } from 'react'
 
+import AppMotif from '@site/src/components/AppMotif'
 import { APPS } from '@site/src/data/apps'
 
 import styles from './index.module.css'
@@ -23,6 +24,7 @@ export default function Home() {
                   <span className={styles.name}>{a.name}{a.altName && <span className={styles.alt} lang="ko">{a.altName}</span>}</span>
                   <span className={styles.line}>{a.line}</span>
                   <span className={styles.status}>{a.status}</span>
+                  <AppMotif slug={a.slug} className={styles.motif} />
                 </span>
               </Link>
             </li>

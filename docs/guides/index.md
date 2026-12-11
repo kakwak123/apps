@@ -10,6 +10,7 @@ I'm one developer with several projects. AI agents write most of the code; my jo
 
 | Guide | What you get |
 |---|---|
+| [Every way I build, start to finish](/guides/build-methods) | Six ways of building with agents, each walked through with screenshots: by hand, plan-first, specs from an issue, scheduled teams, many agents at once, and the review gate. **Start here.** |
 | [How the pieces fit together](/guides/architecture) | One diagram of the whole setup: where ideas enter, which agent does what, where it runs, and what has to be true before anything merges. |
 | [From idea to shipped feature](/guides/spec-pipeline) | Write an idea as a GitHub issue. An agent turns it into a spec and a plan for you to approve. Other agents then build it one small task at a time. |
 | [Set up the spec pipeline yourself](/guides/setup) | The copy-and-paste version: the skill file, the cloud task prompt, the trigger and the first test. About twenty minutes. |

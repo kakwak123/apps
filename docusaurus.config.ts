@@ -59,6 +59,7 @@ const config: Config = {
             { label: 'Everything else', to: '/projects' },
             { label: 'AI Office', to: '/ai-office' },
             { label: 'Building with Claude', to: '/guides' },
+            { label: 'Every way I build', to: '/guides/build-methods' },
             { label: 'How the pieces fit together', to: '/guides/architecture' },
             { label: 'From idea to shipped feature', to: '/guides/spec-pipeline' },
             { label: 'Set it up yourself', to: '/guides/setup' },

@@ -1,0 +1,27 @@
+---
+title: Building with Claude
+slug: /guides
+description: How one developer uses Claude Code and other AI agents to build and maintain several apps, written as steps you can copy.
+---
+
+# Building with Claude
+
+I'm one developer with several projects. AI agents write most of the code; my job is to say what to build, read what comes back, and decide what ships. These pages describe the setup I actually use, so you can copy the parts that suit you.
+
+| Guide | What you get |
+|---|---|
+| [How the pieces fit together](/guides/architecture) | One diagram of the whole setup: where ideas enter, which agent does what, where it runs, and what has to be true before anything merges. |
+| [From idea to shipped feature](/guides/spec-pipeline) | Write an idea as a GitHub issue. An agent turns it into a spec and a plan for you to approve. Other agents then build it one small task at a time. |
+| [Set up the spec pipeline yourself](/guides/setup) | The copy-and-paste version: the skill file, the cloud task prompt, the trigger and the first test. About twenty minutes. |
+| [Rules that keep agents honest](/guides/agent-rules) | The handful of rules that stopped most of my agent problems: separate folders, pull requests only, a second model as reviewer, and proof for every claim. |
+
+## What I use
+
+- **[Claude Code](https://claude.com/claude-code)** on my PC for the work I direct by hand.
+- **Claude Code cloud sessions and scheduled tasks** for work that should run without my PC: an agent in the cloud clones the repository, works on its own branch, and opens a pull request.
+- **A second model** (a Gemini-based coding agent) that reviews what Claude wrote. Claude reviews what it wrote in turn.
+- **GitHub** as the place where everything meets: issues for ideas, pull requests for every change, checks that must pass.
+
+## What this is not
+
+It isn't hands-off. Agents make confident mistakes, so nothing merges without a review by a different model, and the important decisions come back to me as questions. It also isn't free: agent runs use up a subscription's limits quickly when many run at once.

@@ -30,6 +30,11 @@ export default function Home() {
             </li>
           ))}
         </ul>
+        <p className={styles.more}>
+          <Link to="/projects">Everything else I've built</Link>
+          <span aria-hidden="true"> · </span>
+          <Link to="/guides">How I build these with Claude</Link>
+        </p>
       </main>
     </Layout>
   )

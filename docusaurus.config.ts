@@ -13,13 +13,14 @@ const config: Config = {
   trailingSlash: false,
   onBrokenLinks: 'throw',
   onBrokenAnchors: 'throw',
-  markdown: { hooks: { onBrokenMarkdownLinks: 'throw' } },
   i18n: { defaultLocale: 'en', locales: ['en'] },
+  markdown: { mermaid: true, hooks: { onBrokenMarkdownLinks: 'throw' } },
+  themes: ['@docusaurus/theme-mermaid'],
   presets: [
     [
       'classic',
       {
-        // No sidebar: seven pages fit in the navbar and footer.
+        // No sidebar: the pages fit in the navbar and footer.
         docs: { sidebarPath: false, routeBasePath: '/', breadcrumbs: false },
         blog: false,
         theme: { customCss: './src/css/custom.css' },
@@ -35,6 +36,8 @@ const config: Config = {
         { to: '/singk', label: 'SingK', position: 'left' },
         { to: '/bucket', label: 'Fishing Bucket', position: 'left' },
         { to: '/tile-designer', label: 'Tile Floor Designer', position: 'left' },
+        { to: '/projects', label: 'Everything else', position: 'right' },
+        { to: '/guides', label: 'Building with Claude', position: 'right' },
         { to: '/privacy', label: 'Privacy', position: 'right' },
         { to: '/support', label: 'Support', position: 'right' },
       ],
@@ -48,6 +51,18 @@ const config: Config = {
             { label: 'SingK', to: '/singk' },
             { label: 'Fishing Bucket', to: '/bucket' },
             { label: 'Tile Floor Designer', to: '/tile-designer' },
+          ],
+        },
+        {
+          title: 'More',
+          items: [
+            { label: 'Everything else', to: '/projects' },
+            { label: 'AI Office', to: '/ai-office' },
+            { label: 'Building with Claude', to: '/guides' },
+            { label: 'How the pieces fit together', to: '/guides/architecture' },
+            { label: 'From idea to shipped feature', to: '/guides/spec-pipeline' },
+            { label: 'Set it up yourself', to: '/guides/setup' },
+            { label: 'Rules that keep agents honest', to: '/guides/agent-rules' },
           ],
         },
         {

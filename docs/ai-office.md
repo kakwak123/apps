@@ -1,0 +1,36 @@
+---
+title: AI Office
+slug: /ai-office
+description: A local control room for the AI agents that build Kakwak's apps - see who is working, give them tasks, and sign off their changes.
+---
+
+# AI Office
+
+AI Office is the screen I use to run a group of AI coding agents. It runs on my own PC, and it isn't a product you can install. It's here because people ask how one person keeps several projects moving.
+
+## What it does
+
+- **Teams, one per project.** Each team has its own copy of a repository and a standing instruction, such as "take the next unfinished task from the approved plan". Teams run on a schedule or when I press a button.
+- **An office map.** Agents appear as people at desks. What you see is real state: who is running, on which task, and what they last did.
+- **Every change is a pull request.** A team's work goes to a branch, gets one review from a different model, one reply from the team lead, and then merges into the project's development branch. Anything GitHub refuses, and anything I've said needs my approval, lands in an inbox for me to decide.
+- **Spend.** An estimate of what each team, mission and call cost, by day, with a daily limit that pauses automatic runs.
+- **Reports.** A short daily report per team: what was done and why that item was chosen.
+
+## The spec board
+
+The newest screen lists every feature request across the projects with its stage, links to its spec and plan, and an approve button. It is the last step of the [idea-to-feature pipeline](/guides/spec-pipeline).
+
+![The spec board: one request with its stage, links to the spec, plan and pull request, and an approve button](/img/guides/ai-office-board.png)
+
+## How it's built
+
+A Next.js app with a small local database. Agents run through Claude Code using the login already on the PC, so there are no API keys in the app. Git and the GitHub command-line tool do the branching, pull requests and merges. A second model (a Gemini-based coding agent) does the reviews.
+
+## Safeguards
+
+- Agents never work in my own project folders. Each team has a separate worktree.
+- Agents don't touch the main branch. Promoting the development branch is my decision.
+- A run that would carry someone else's unmerged commits, or lose uncommitted files, is refused instead of started.
+- The app only accepts requests from the same machine and rejects cross-site requests, because several endpoints can start agents.
+
+The longer version of these rules is in [Rules that keep agents honest](/guides/agent-rules).

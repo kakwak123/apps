@@ -141,3 +141,15 @@
     width: 208px;
   }
 }
+
+.more {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 28px var(--gutter) 64px;
+  font-size: var(--step-0, 1rem);
+  color: var(--ink-2);
+}
+
+.more a {
+  font-weight: 600;
+}

@@ -19,11 +19,40 @@ There isn't one workflow. There are six, and which one I use depends on how well
 | 5 | [Many agents at once](#5-many-agents-at-once) | The same job across many repositories or many angles | Set the rules once, read the report | Your computer |
 | 6 | [The review gate](#6-the-review-gate-every-method-ends-here) | Always | Decide what the reviewer couldn't | GitHub |
 
+How they fit together: the first five are ways in, and every one of them ends at the same gate.
+
+```mermaid
+flowchart LR
+  idea([An idea or a fix]) --> m1[1. By hand]
+  idea --> m2[2. Plan first]
+  idea --> m3[3. Spec from an issue]
+  m3 -->|approved plan| m4[4. Scheduled teams]
+  idea --> m5[5. Many agents at once]
+  m1 --> gate{{6. Review gate}}
+  m2 --> gate
+  m3 -->|spec and plan| gate
+  m4 --> gate
+  m5 --> gate
+  gate -->|merged| dev[(develop)]
+  dev -->|I promote it| main[(main)]
+```
+
 ---
 
 ## 1. By hand in Claude Code
 
 The starting point, and still what I use most. You open a terminal in the repository and talk.
+
+```mermaid
+flowchart LR
+  a[Open the repo<br/>run claude] --> b[Ask how it<br/>works today]
+  b --> c[Ask for the change<br/>and how to check it]
+  c --> d[Read the diffs<br/>and commands]
+  d --> e{Checks pass?}
+  e -->|no, say what is wrong| c
+  e -->|yes| f[Branch, commit,<br/>pull request]
+  f --> g{{Review gate}}
+```
 
 **Start to finish**
 
@@ -53,6 +82,21 @@ A one-line question from the command line looks like this:
 
 For anything bigger than one file, the agent writes a plan to a file before it writes code.
 
+```mermaid
+flowchart LR
+  a[Describe<br/>the goal] --> b[Questions,<br/>one at a time]
+  b --> c[Two or three<br/>approaches]
+  c --> d[Spec and plan<br/>saved as files]
+  d --> e{You approve<br/>the plan?}
+  e -->|change it| c
+  e -->|yes| f[Build one task]
+  f --> g[Fresh reviewer<br/>checks the task]
+  g -->|problem| f
+  g -->|next task| f
+  g -->|all done| h[Full checks,<br/>pull request]
+  h --> i{{Review gate}}
+```
+
 **Start to finish**
 
 1. Describe what you want. The agent asks questions one at a time until the goal, the limits and "done" are clear.
@@ -72,9 +116,27 @@ I use a set of open-source skills for this (brainstorm, write a plan, execute th
 
 The same plan-first idea, without your computer. Covered in detail in [From idea to shipped feature](/guides/spec-pipeline) and [Set it up yourself](/guides/setup).
 
+```mermaid
+sequenceDiagram
+  actor Me
+  participant App as Claude app (phone)
+  participant GH as GitHub
+  participant Cloud as Cloud task
+  Me->>App: "spec: one line about the idea"
+  App->>Me: two or three tap-to-answer questions
+  Me->>App: taps answers
+  App->>GH: issue with the spec label
+  GH->>Cloud: label added (webhook)
+  Cloud->>Cloud: reads the code, writes spec and plan
+  Cloud->>GH: draft pull request with open questions
+  Cloud->>Me: email with the links
+  Me->>GH: answer questions, Ready for review
+  GH->>GH: review gate merges, plan is approved
+```
+
 **Start to finish**
 
-1. Write a GitHub issue and add the `spec` label. From a phone is fine.
+1. Write a GitHub issue and add the `spec` label. From a phone is fine: in a Claude Code session, a message starting with `spec:` asks two or three tap-to-answer questions and files the issue for you (`spec!:` skips the questions).
 
    ![A new GitHub issue with the title field, the spec label and the Create button outlined](/img/guides/new-issue.png)
 
@@ -96,6 +158,22 @@ The same plan-first idea, without your computer. Covered in detail in [From idea
 ## 4. Scheduled teams in AI Office
 
 [AI Office](/ai-office) runs a team of agents per project on a schedule. Each team has one standing instruction.
+
+```mermaid
+flowchart TD
+  s([Schedule or<br/>Run now]) --> p{Unticked task in<br/>an approved plan?}
+  p -->|yes| t[Take the first<br/>unticked task]
+  p -->|no| b[Take the next<br/>backlog item]
+  t --> l[Lead plans<br/>the one task]
+  b --> l
+  l --> w[Builder codes it<br/>in its worktree]
+  w --> c{Checks pass?}
+  c -->|no| w
+  c -->|yes| pr[Commit, push,<br/>pull request into develop]
+  pr --> g{{Review gate}}
+  g -->|merged| x[Task ticked<br/>in the plan]
+  g -->|needs a person| inbox[Inbox]
+```
 
 **Start to finish**
 
@@ -124,6 +202,21 @@ To see where every feature request is, the spec board lists them with their stag
 
 For the same job across many repositories, one agent per repository runs in parallel under one script that fixes the rules.
 
+```mermaid
+flowchart LR
+  list[Repositories and<br/>what done means] --> rules[Shared rules plus<br/>per-repo rules]
+  rules --> a1[Agent: repo A]
+  rules --> a2[Agent: repo B]
+  rules --> a3[Agent: repo C]
+  a1 --> r1[Second agent<br/>reviews and fixes]
+  a2 --> r2[Second agent<br/>reviews and fixes]
+  a3 --> r3[Second agent<br/>reviews and fixes]
+  r1 --> rep[One report:<br/>changed, verified,<br/>needs a decision]
+  r2 --> rep
+  r3 --> rep
+  rep --> g{{Review gate,<br/>one PR each}}
+```
+
 **Start to finish**
 
 1. List the work: which repositories, and what "done" means for each.
@@ -146,6 +239,18 @@ For the same job across many repositories, one agent per repository runs in para
 ## 6. The review gate (every method ends here)
 
 Whatever wrote the change, it arrives as a pull request, and the same things have to be true before it merges.
+
+```mermaid
+flowchart TD
+  pr([Pull request opened]) --> rv[A different model<br/>reviews the diff]
+  rv -->|approves| ok{Checks green,<br/>no conflicts,<br/>target is develop?}
+  rv -->|asks for changes| fx[Author fixes it<br/>or explains why not]
+  fx --> rv
+  ok -->|yes| m[Merged]
+  ok -->|conflict or red checks| fx
+  rv -->|cannot decide| me[Waits for me]
+  fx -->|three rounds used| me
+```
 
 ![A list of merged pull requests in one repository, each labelled as directed by the owner](/img/guides/pr-list.png)
 

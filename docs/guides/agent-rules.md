@@ -29,7 +29,7 @@ git worktree add ../myrepo-agent -b agent/task-name origin/develop
 
 **Problem:** the model that wrote the change reviews it and brings the same blind spots to both jobs.
 
-**Rule:** the reviewer is a different model from the author. If Claude wrote it, a Gemini-based agent reviews it, and the other way round. Give the reviewer the diff and not the author's summary, and ask it to look for what is wrong, not to confirm that it's fine.
+**Rule:** the reviewer is a different model from the author. If Claude wrote it, Gemini reviews it. Give the reviewer the diff, the pull request text and the check results inline, not the author's summary, and ask it to look for what is wrong, not to confirm that it's fine. I keep this review short on purpose: no file exploring, no test runs, and a daily cap, because the second model's plan is shared. Claude does the rest of the work.
 
 The reviewer can be wrong too. The author checks each point against the code and replies once: fix it, or say why not.
 
@@ -37,7 +37,7 @@ The reviewer can be wrong too. The author checks each point against the code and
 
 **Problem:** "tests pass" in a report when the tests were never run.
 
-**Rule:** a report says what was run and what came back, and separately what was **not** checked. "I ran the build and it succeeded" and "this should build" are different sentences and must not be written the same way. A nightly job re-checks recent agent work for claims with nothing behind them.
+**Rule:** a report says what was run and what came back, and separately what was **not** checked. "I ran the build and it succeeded" and "this should build" are different sentences and must not be written the same way. A nightly audit, run read-only by Claude Opus, re-checks recent agent work for claims with nothing behind them and opens fix pull requests. It is scheduled as "AGY Code Audit (nightly)".
 
 ## 5. Ask before anything that can't be undone
 
@@ -62,3 +62,15 @@ The reviewer can be wrong too. The author checks each point against the code and
 **Problem:** you explain the same thing in every session.
 
 **Rule:** project rules go in a `CLAUDE.md` file at the root of the repository, and repeatable procedures go in skill files under `.claude/skills/`. Both are loaded automatically and both change through pull requests, so the rules are reviewed like code.
+
+## 9. Check it on a phone, not just in a screenshot
+
+**Problem:** web screenshots with test data looked fine, but beta testing on a real phone found a backend that was down, test accounts in the feed and screens that contradicted each other.
+
+**Rule:** a user-visible change is checked on a virtual Android phone against the real backend before review, and I beta-test on a real phone. Screenshots with test data are not enough.
+
+## 10. Write my design rules into the issue
+
+**Problem:** each agent guesses the look and tone, so apps drift apart.
+
+**Rule:** my design rules go into the spec issue as decisions (the audience, little text, one accent colour), so every agent builds against the same ones.

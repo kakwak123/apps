@@ -6,7 +6,7 @@ description: Six ways of building with AI agents, each shown from the first step
 
 # Every way I build, start to finish
 
-There isn't one workflow. There are six, and which one I use depends on how well I know what I want and whether I'm at the keyboard. They all end at the same place: a pull request that a different model reviews before it merges.
+There isn't one workflow. There are six, and which one I use depends on how well I know what I want and whether I'm at the keyboard. They all end at the same place: a pull request that a different model reviews before it merges. User-visible changes are also run on a virtual Android phone first.
 
 ## Which one, when
 
@@ -26,15 +26,18 @@ flowchart LR
   idea([An idea or a fix]) --> m1[1. By hand]
   idea --> m2[2. Plan first]
   idea --> m3[3. Spec from an issue]
+  scout([Weekly scout]) -->|at most two spec issues| m3
   m3 -->|approved plan| m4[4. Scheduled teams]
   idea --> m5[5. Many agents at once]
-  m1 --> gate{{6. Review gate}}
-  m2 --> gate
+  m1 --> phone[Virtual phone check,<br/>real backend]
+  m2 --> phone
+  m4 --> phone
+  m5 --> phone
+  phone --> gate{{6. Review gate}}
   m3 -->|spec and plan| gate
-  m4 --> gate
-  m5 --> gate
   gate -->|merged| dev[(develop)]
-  dev -->|I promote it| main[(main)]
+  dev --> prog[Daily progress pages]
+  dev -->|I beta-test, then promote| main[(main)]
 ```
 
 ---
@@ -157,19 +160,20 @@ sequenceDiagram
 
 ## 4. Scheduled teams in AI Office
 
-[AI Office](/ai-office) runs a team of agents per project on a schedule. Each team has one standing instruction.
+[AI Office](/ai-office) runs a team of agents per project on a schedule (nine floors: one per project, a community scout and a TFT helper). Each team has one standing order: approved plans first, then issues labelled "release prep" that need no owner decision, then the backlog. If a change is user-visible, the same pull request updates the project's docs site.
 
 ```mermaid
 flowchart TD
   s([Schedule or<br/>Run now]) --> p{Unticked task in<br/>an approved plan?}
   p -->|yes| t[Take the first<br/>unticked task]
-  p -->|no| b[Take the next<br/>backlog item]
+  p -->|no| b[Take a release-prep<br/>issue, then the backlog]
   t --> l[Lead plans<br/>the one task]
   b --> l
   l --> w[Builder codes it<br/>in its worktree]
   w --> c{Checks pass?}
   c -->|no| w
-  c -->|yes| pr[Commit, push,<br/>pull request into develop]
+  c -->|yes| ph[Virtual phone check<br/>if user-visible]
+  ph --> pr[Commit, push,<br/>pull request into develop]
   pr --> g{{Review gate}}
   g -->|merged| x[Task ticked<br/>in the plan]
   g -->|needs a person| inbox[Inbox]
@@ -183,8 +187,9 @@ flowchart TD
 
 2. On each run, the team lead plans the one task, a builder implements it in the team's own worktree, and the checks run.
 3. The system commits, pushes a branch and opens a pull request into the development branch.
-4. A reviewer from a different model reviews it once; the lead answers once; it merges if the gate passes.
-5. Anything that needs a person lands in an inbox: a merge GitHub refused, or a kind of change I've said I want to approve.
+4. A reviewer from a different model gives it one short review; the lead answers once; it merges if the gate passes.
+5. Once a week the scout floor reads Reddit digest emails, Hacker News and official changelogs, writes a report and files at most two ideas as `spec` issues. I approve them before anything is built.
+6. Anything that needs a person lands in an inbox: a merge GitHub refused, or a kind of change I've said I want to approve.
 
 For one-off goals there's a mission box: one sentence in, and it plans, researches, designs, builds and checks without asking.
 
@@ -193,6 +198,8 @@ For one-off goals there's a mission box: one sentence in, and it plans, research
 To see where every feature request is, the spec board lists them with their stage and an approve button.
 
 ![The spec board: one request with its stage, links to the spec, plan and pull request, and an approve button](/img/guides/ai-office-board.png)
+
+**Checking it on a phone.** Web screenshots with test data missed problems that beta testing on a real phone found: a backend that was down, test accounts in the feed, contradictory screens. So a user-visible change is now checked on a virtual Android phone against the real backend before review, and I beta-test on a real phone. The daily [progress pages](/progress) show the merged work, the release checklist and weekly screenshots of each app's development build.
 
 **Where it stops working:** the computer has to be on, and a daily spending limit pauses automatic runs when it's reached.
 
@@ -242,7 +249,7 @@ Whatever wrote the change, it arrives as a pull request, and the same things hav
 
 ```mermaid
 flowchart TD
-  pr([Pull request opened]) --> rv[A different model<br/>reviews the diff]
+  pr([Pull request opened]) --> rv[A different model<br/>short review of the diff]
   rv -->|approves| ok{Checks green,<br/>no conflicts,<br/>target is develop?}
   rv -->|asks for changes| fx[Author fixes it<br/>or explains why not]
   fx --> rv
@@ -257,10 +264,10 @@ flowchart TD
 **Start to finish**
 
 1. A job runs every half hour and looks at open pull requests.
-2. The reviewer is always a different model from the author. It reads the diff, not the author's summary.
+2. The reviewer is always a different model from the author (Gemini, through the Antigravity command-line tool). It gets the diff, the pull request text and the check results inline, not the author's summary. It explores no files and runs no tests, and it has a daily cap because its plan is shared. Claude does all the other work.
 3. If it asks for changes, the author fixes it or explains why not, and the reviewer looks again. After three such rounds on one pull request it stops and waits for me. *(Corrected 2026-12-15: this said "one round". One review and one reply is the rule inside an AI Office run, in method 4; this half-hourly job allows three.)*
 4. It merges only when: checks pass, the reviewer approved at the latest commit, there are no conflicts, and the target is the development branch.
-5. Once a night, a separate audit re-checks recent work for claims with nothing behind them and opens fix pull requests.
+5. Once a night, a separate audit (Claude Opus, read-only; "AGY Code Audit (nightly)") re-checks recent work for claims with nothing behind them and opens fix pull requests.
 6. Promoting the development branch to main is mine to do.
 
 The longer list of rules, with the problem each one fixes, is in [Rules that keep agents honest](/guides/agent-rules).

@@ -20,7 +20,8 @@ I'm one developer with several projects. AI agents write most of the code; my jo
 
 - **[Claude Code](https://claude.com/claude-code)** on my PC for the work I direct by hand.
 - **Claude Code cloud sessions and scheduled tasks** for work that should run without my PC: an agent in the cloud clones the repository, works on its own branch, and opens a pull request.
-- **A second model** (a Gemini-based coding agent) that reviews what Claude wrote. Claude reviews what it wrote in turn.
+- **A second model** (Gemini) that does a short review of every pull request from the diff alone. Claude does everything else.
+- **A virtual Android phone** that checks user-visible changes against the real backend before review, and my own real phone for beta testing.
 - **GitHub** as the place where everything meets: issues for ideas, pull requests for every change, checks that must pass.
 
 ## What this is not

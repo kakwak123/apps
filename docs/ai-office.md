@@ -10,11 +10,12 @@ AI Office is the screen I use to run a group of AI coding agents. It runs on my 
 
 ## What it does
 
-- **Teams, one per project.** Each team has its own copy of a repository and a standing instruction, such as "take the next unfinished task from the approved plan". Teams run on a schedule or when I press a button.
+- **Nine floors.** One team per project, plus a community scout floor and a TFT helper floor. Each team has its own copy of a repository and the same standing order: approved plans first, then issues labelled "release prep" that need no decision from me, then the backlog. If a change is user-visible, the team updates the project's docs site in the same pull request. Teams run on a schedule or when I press a button. Leads and workers all run on Claude.
 - **An office map.** Agents appear as people at desks. What you see is real state: who is running, on which task, and what they last did.
-- **Every change is a pull request.** A team's work goes to a branch, gets one review from a different model, one reply from the team lead, and then merges into the project's development branch. Anything GitHub refuses, and anything I've said needs my approval, lands in an inbox for me to decide.
+- **Every change is a pull request.** A team's work goes to a branch, gets one short review from a different model, one reply from the team lead, and then merges into the project's development branch. Anything GitHub refuses, and anything I've said needs my approval, lands in an inbox for me to decide.
 - **Spend.** An estimate of what each team, mission and call cost, by day, with a daily limit that pauses automatic runs.
-- **Reports.** A short daily report per team: what was done and why that item was chosen.
+- **Reports.** A short daily report per team: what was done and why that item was chosen. The merged work also feeds the daily [progress pages](/progress).
+- **The weekly scout.** One floor reads Reddit digest emails, Hacker News and official changelogs, writes a report, and files at most two ideas as `spec` issues. Nothing gets built until I approve one.
 
 ## The spec board
 
@@ -24,7 +25,7 @@ The newest screen lists every feature request across the projects with its stage
 
 ## How it's built
 
-A Next.js app with a small local database. Agents run through Claude Code using the login already on the PC, so there are no API keys in the app. Git and the GitHub command-line tool do the branching, pull requests and merges. A second model (a Gemini-based coding agent) does the reviews.
+A Next.js app with a small local database. Agents run through Claude Code using the login already on the PC, so there are no API keys in the app. Git and the GitHub command-line tool do the branching, pull requests and merges. A second model (Gemini, through the Antigravity command-line tool) does the reviews, and only the reviews. It gets the diff, the pull request text and the check results inline, with no file exploration and no test runs, and a daily cap, because that plan is shared. Claude does all the other work.
 
 ## Safeguards
 

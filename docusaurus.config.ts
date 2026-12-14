@@ -36,6 +36,7 @@ const config: Config = {
         { to: '/singk', label: 'SingK', position: 'left' },
         { to: '/bucket', label: 'Fishing Bucket', position: 'left' },
         { to: '/tile-designer', label: 'Tile Floor Designer', position: 'left' },
+        { to: '/progress', label: 'Progress', position: 'right' },
         { to: '/projects', label: 'Everything else', position: 'right' },
         { to: '/guides', label: 'Building with Claude', position: 'right' },
         { to: '/privacy', label: 'Privacy', position: 'right' },
@@ -56,6 +57,7 @@ const config: Config = {
         {
           title: 'More',
           items: [
+            { label: 'Progress (updated daily)', to: '/progress' },
             { label: 'Everything else', to: '/projects' },
             { label: 'AI Office', to: '/ai-office' },
             { label: 'Building with Claude', to: '/guides' },

@@ -103,4 +103,6 @@ A list of spec requests with their stage (writing, waiting for you, merging, bui
 
 ## What I've checked and what I haven't
 
-Steps 1 to 3 have run on a real request: the label started the cloud agent and it opened a draft pull request with a spec, a nine-task plan and six open questions in about six minutes. Step 4, build agents picking up an approved plan, is wired but had not completed a full plan when this page was written.
+Steps 1 and 2 have run on a real request: the label started the cloud agent and it opened a draft pull request with a spec, a nine-task plan and six open questions in about six minutes. Step 3, my approval, has not happened yet: that pull request is still a draft. Step 4, build agents picking up an approved plan, is wired but had not completed a full plan when this page was written.
+
+*Corrected 2026-12-15: this used to say steps 1 to 3 had run. Only steps 1 and 2 had.*

@@ -258,7 +258,7 @@ flowchart TD
 
 1. A job runs every half hour and looks at open pull requests.
 2. The reviewer is always a different model from the author. It reads the diff, not the author's summary.
-3. If it asks for changes, the author gets one round to fix or to explain why not.
+3. If it asks for changes, the author fixes it or explains why not, and the reviewer looks again. After three such rounds on one pull request it stops and waits for me. *(Corrected 2026-12-15: this said "one round". One review and one reply is the rule inside an AI Office run, in method 4; this half-hourly job allows three.)*
 4. It merges only when: checks pass, the reviewer approved at the latest commit, there are no conflicts, and the target is the development branch.
 5. Once a night, a separate audit re-checks recent work for claims with nothing behind them and opens fix pull requests.
 6. Promoting the development branch to main is mine to do.

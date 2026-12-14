@@ -15,7 +15,7 @@ This is the hands-on version of [From idea to shipped feature](/guides/spec-pipe
 | A GitHub repository you own | - |
 | A Claude plan that includes Claude Code cloud sessions | You can start a session at claude.ai/code |
 | The Claude GitHub App on the repository | GitHub → Settings → Applications → Installed GitHub Apps → Claude → Configure. The repository must be in the list |
-| Claude Code on your computer (for step 3), version 2.1.225 or later | `claude --version` |
+| A recent Claude Code on your computer (for step 3). It needs the `/schedule` command; I used 2.1.225 and have not checked older versions | `claude --version`, then type `/schedule` |
 
 ## Step 1. Create the label
 

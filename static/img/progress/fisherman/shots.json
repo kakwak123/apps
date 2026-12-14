@@ -1,0 +1,42 @@
+[
+ {
+  "file": "tonight-desktop.png",
+  "caption": "Tonight: the best fishing windows for a chosen spot and target, scored from swell, tide and light"
+ },
+ {
+  "file": "tonight-mobile.png",
+  "caption": "Tonight: the best fishing windows for a chosen spot and target, scored from swell, tide and light"
+ },
+ {
+  "file": "log-desktop.png",
+  "caption": "Log & Share: post a catch or record a whole session, with your recent catches"
+ },
+ {
+  "file": "log-mobile.png",
+  "caption": "Log & Share: post a catch or record a whole session, with your recent catches"
+ },
+ {
+  "file": "community-desktop.png",
+  "caption": "Feed: recent catches reported by other anglers nearby"
+ },
+ {
+  "file": "community-mobile.png",
+  "caption": "Feed: recent catches reported by other anglers nearby"
+ },
+ {
+  "file": "profile-desktop.png",
+  "caption": "You: your level, catch history and fishing sessions"
+ },
+ {
+  "file": "profile-mobile.png",
+  "caption": "You: your level, catch history and fishing sessions"
+ },
+ {
+  "file": "leaderboard-desktop.png",
+  "caption": "Leaderboard: anglers ranked by points"
+ },
+ {
+  "file": "leaderboard-mobile.png",
+  "caption": "Leaderboard: anglers ranked by points"
+ }
+]

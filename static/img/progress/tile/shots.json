@@ -1,0 +1,50 @@
+[
+ {
+  "file": "welcome-desktop.png",
+  "caption": "Welcome: see tiles on your own walls before you buy, with a before/after preview"
+ },
+ {
+  "file": "welcome-mobile.png",
+  "caption": "Welcome: see tiles on your own walls before you buy, with a before/after preview"
+ },
+ {
+  "file": "home-desktop.png",
+  "caption": "Home: your tiling projects and a button to start a new one"
+ },
+ {
+  "file": "home-mobile.png",
+  "caption": "Home: your tiling projects and a button to start a new one"
+ },
+ {
+  "file": "tiles-desktop.png",
+  "caption": "Choose your tiles: the range with price per box and per square metre, sortable and filterable"
+ },
+ {
+  "file": "tiles-mobile.png",
+  "caption": "Choose your tiles: the range with price per box and per square metre, sortable and filterable"
+ },
+ {
+  "file": "preview-desktop.png",
+  "caption": "Preview and edit: before/after slider with tile, grout and pattern choices"
+ },
+ {
+  "file": "preview-mobile.png",
+  "caption": "Preview and edit: before/after slider with tile, grout and pattern choices"
+ },
+ {
+  "file": "estimate-desktop.png",
+  "caption": "Estimate: tiles, grout and labour cost worked out from the room size"
+ },
+ {
+  "file": "estimate-mobile.png",
+  "caption": "Estimate: tiles, grout and labour cost worked out from the room size"
+ },
+ {
+  "file": "tilers-desktop.png",
+  "caption": "Find a tiler: local tilers to send the project to (sample listings)"
+ },
+ {
+  "file": "tilers-mobile.png",
+  "caption": "Find a tiler: local tilers to send the project to (sample listings)"
+ }
+]

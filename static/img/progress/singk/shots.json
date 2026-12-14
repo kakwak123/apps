@@ -1,0 +1,34 @@
+[
+ {
+  "file": "home-desktop.png",
+  "caption": "Home: upload a singing recording; your songs and best scores so far"
+ },
+ {
+  "file": "home-mobile.png",
+  "caption": "Home: upload a singing recording; your songs and best scores so far"
+ },
+ {
+  "file": "analyzing-desktop.png",
+  "caption": "Analysing: the recording is being measured (pitch, vibrato, breath support)"
+ },
+ {
+  "file": "analyzing-mobile.png",
+  "caption": "Analysing: the recording is being measured (pitch, vibrato, breath support)"
+ },
+ {
+  "file": "results-desktop.png",
+  "caption": "Result: overall score and tier with per-skill scores for the take"
+ },
+ {
+  "file": "results-mobile.png",
+  "caption": "Result: overall score and tier with per-skill scores for the take"
+ },
+ {
+  "file": "report-desktop.png",
+  "caption": "Report: the sung pitch curve against the target notes, then the high-note report"
+ },
+ {
+  "file": "report-mobile.png",
+  "caption": "Report: the sung pitch curve against the target notes, then the high-note report"
+ }
+]

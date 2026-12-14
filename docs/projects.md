@@ -6,7 +6,7 @@ description: The hub for everything Kakwak builds - documentation sites, tools, 
 
 # Everything else
 
-The three apps on the [home page](/) are heading for the Play Store. This page is the way in to the rest: the documentation sites, the tools I built to run the work, and the experiments.
+The three apps on the [home page](/) are heading for the Play Store; [Progress](/progress) shows where each one is, updated every day. This page is the way in to the rest: the documentation sites, the tools I built to run the work, and the experiments.
 
 ## Documentation sites
 
@@ -25,7 +25,7 @@ Each of these is its own site. They open in a new tab.
 |---|---|---|
 | AI Office | A control room on my own PC for the AI agents that work on these projects: who is running, what they changed, what needs my sign-off. | [About AI Office](/ai-office) |
 | Meeting copilot | Listens to a meeting, keeps a transcript, and draws the system being discussed as diagrams. For work meetings, practice and review afterwards. | Not public yet |
-| TFT helper | A small desktop window that suggests what to do each round of a strategy game. | Not public yet |
+| TFT helper | A desktop helper for the strategy game Teamfight Tactics. It reads the shop, gold and level off the screen and suggests what to buy, where to place units and what to sell each round. A fan-made tool, not endorsed by Riot Games. | [See its progress](/progress/tft) |
 
 ## Experiments and older work
 

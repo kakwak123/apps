@@ -25,6 +25,7 @@ Planning new tiles or flooring? Take a photo of your room and see what real tile
 
 ## More
 
+- [Progress, updated daily](/progress/tile)
 - [Privacy](./privacy.md)
 - [Support](./support.md)
 

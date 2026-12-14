@@ -10,7 +10,7 @@ The three apps on the [home page](/) are heading for the Play Store; [Progress](
 
 ## Documentation sites
 
-Each of these is its own site. They open in a new tab.
+Each of these is its own site. They open in a new tab. For where every project is right now, see [Progress](/progress), updated daily.
 
 | Site | What you'll find | Link |
 |---|---|---|
@@ -23,7 +23,7 @@ Each of these is its own site. They open in a new tab.
 
 | Tool | What it is | Read more |
 |---|---|---|
-| AI Office | A control room on my own PC for the AI agents that work on these projects: who is running, what they changed, what needs my sign-off. | [About AI Office](/ai-office) |
+| AI Office | A control room on my own PC for the AI agents that work on these projects: who is running, what they changed, what needs my sign-off. | [About AI Office](/ai-office) · [Progress](/progress/ai-office) |
 | Meeting copilot | Listens to a meeting, keeps a transcript, and draws the system being discussed as diagrams. For work meetings, practice and review afterwards. | Not public yet |
 | TFT helper | A desktop helper for the strategy game Teamfight Tactics. It reads the shop, gold and level off the screen and suggests what to buy, where to place units and what to sell each round. A fan-made tool, not endorsed by Riot Games. | [See its progress](/progress/tft) |
 

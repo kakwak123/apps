@@ -69,6 +69,10 @@ A pull request merges only when all of these are true:
 
 Anything that deploys when merged is opened as a draft, so a person has to press the button.
 
+:::note This site is an exception (added 2026-12-15)
+The gate above is how the app repositories work. The repository behind this site has no development branch: its pull requests go straight to main and the site deploys on merge. Pull requests #1 to #8 were not drafts, ran no automated checks and had no reviewer approval before they merged. Since 2026-12-15 a pull request here has to pass a type check and a full site build, which also catches broken links.
+:::
+
 ## Why it's shaped this way
 
 - **Cloud for writing documents, PC for building.** The spec agent only needs the repository, so it can run anywhere and from my phone. Building needs installed dependencies, emulators and local services, which live on the PC.

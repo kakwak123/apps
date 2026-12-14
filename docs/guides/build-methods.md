@@ -6,7 +6,7 @@ description: Six ways of building with AI agents, each shown from the first step
 
 # Every way I build, start to finish
 
-There isn't one workflow. There are six, and which one I use depends on how well I know what I want and whether I'm at the keyboard. They all end at the same place: a pull request that a different model reviews before it merges. User-visible changes are also run on a virtual Android phone first.
+There isn't one workflow. There are six, and which one I use depends on how well I know what I want and whether I'm at the keyboard. They all end at the same place: a pull request that a different model reviews before it merges. User-visible changes are also run on a virtual Android phone first, and a new or redesigned screen starts from a picture: see [Design first](#design-first-ai-mockups-as-the-target).
 
 ## Which one, when
 
@@ -271,6 +271,49 @@ flowchart TD
 6. Promoting the development branch to main is mine to do.
 
 The longer list of rules, with the problem each one fixes, is in [Rules that keep agents honest](/guides/agent-rules).
+
+---
+
+## Design first: AI mockups as the target
+
+For anything people will see, a new screen, a redesign, an icon, I now start from pictures instead of a text plan. Judging four images takes seconds; judging a paragraph about layout takes a build.
+
+```mermaid
+flowchart LR
+  ref[Current screen,<br/>app icon,<br/>design rules] --> gen[3-4 full-screen<br/>mockups, each a<br/>different style]
+  gen --> pick{I pick one,<br/>or mix two}
+  pick -->|mix| gen
+  pick --> art[Clean artwork<br/>pieces, no UI<br/>or text]
+  art --> spec[Chosen mockup linked<br/>in the spec and PR<br/>as the target]
+  spec --> build[Build in small steps]
+  build --> cmp[Virtual phone screenshot<br/>next to the mockup]
+  cmp -->|still differs| build
+  cmp -->|close enough| gate{{Review gate}}
+```
+
+**Start to finish**
+
+1. Take a screenshot of the current screen on the virtual phone and grab the app icon.
+2. Write a short brief: what the screen is for, who uses it, the colours, and every piece of text spelled exactly. Then three or four style lines that are genuinely different.
+3. A small script sends the brief, the style and the two reference images to Gemini's image model (through the API, not the web app) and saves each mockup, a numbered contact sheet, and the exact prompts.
+4. I look at the sheet and answer with numbers.
+5. For the chosen design, the same script makes the clean artwork the app actually needs: a background or a hero illustration with no buttons and no text.
+6. The chosen mockup goes into the spec as its `Target mockup`. When an issue changes something users see and nobody has picked one yet, the spec-writing agent makes "pick a mockup" the first open question.
+7. The build goes in small steps. After each, a screenshot from the virtual phone goes next to the mockup in the pull request, and the next step closes the gap.
+
+**A real run: a login screen.** Four concepts for the same screen, from the same brief:
+
+![Four AI mockups of one login screen: an illustrated shoreline, a big centred icon, a photo of a pier, and a dark green pattern](/img/guides/mockup-login-concepts.webp)
+
+My answer was "mix 1 and 3": the illustrated look of the first with the pier, bucket and net from the third. One more run with those two as references gave two mixes and the clean background on its own (right), which is the only piece that ships:
+
+![Two mixed login mockups combining the illustration and the pier photo, and the clean background artwork without any buttons or text](/img/guides/mockup-login-mix.webp)
+
+**Rules**
+
+- A mockup is a target, never a screen. The app is built from real components, real fonts and the real strings in the code; only clean artwork goes in.
+- Text and brand names are spelled out exactly in the brief, and any mockup that misspells them is thrown away.
+- The prompts are saved next to the images, so any picture can be made again or changed on purpose.
 
 ---
 

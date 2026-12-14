@@ -29,6 +29,7 @@ Scores are an AI estimate. They can change with your recording conditions and do
 
 ## More
 
+- [Progress, updated daily](/progress/singk)
 - [Full roadmap](https://kakwak123.github.io/gawanggak-docs/docs/roadmap)
 - [Privacy policy](./singk-privacy.md)
 - [Terms of service](./singk-terms.md)

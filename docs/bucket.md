@@ -30,6 +30,8 @@ Always check your state's current fishing rules before you keep a catch.
 
 ## More
 
+- [Progress, updated daily](/progress/fisherman)
+- [How it is built (docs)](https://kakwak123.github.io/fisherman/)
 - [Privacy](./privacy.md)
 - [Support](./support.md)
 

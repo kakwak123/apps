@@ -14,7 +14,26 @@ description: 전략 게임 TFT에서 매 라운드 무엇을 사고 어디에 �
 
 지난 7일 동안 합쳐진 변경 **2건**, 검토를 기다리는 변경 **0건**.
 
-- 화면 디자인을 다듬었습니다. 정답 화면, 상태 표시, HUD(게임 중 정보 표시)를 손봤습니다.
-- 정답은 바닥에 놓인 듯한 형태로 보여 주도록 바꿨습니다.
-- 상태 정보는 한 장의 시트로 모아 보여 주고, HUD는 계기판처럼 수치를 읽는 형태로 바꿨습니다.
-- 내부 정리: UI 개편 문서에서 실제 코드와 맞지 않던 설명을 바로잡았습니다.
+- 화면 디자인을 한 차례 손봤습니다. 답을 바닥(지면) 위에 바로 보여 주고, 상태는 한 장의 시트로 모아 보이게 하고, HUD는 계기판처럼 읽기 쉽게 다듬었습니다.
+- 새 화면 디자인 설명 문서에서 실제 코드와 맞지 않던 부분을 바로잡아, 문서와 실제 동작이 일치하도록 했습니다.
+- 그 밖에 내부 문서 정리 작업이 한 건 있었습니다.
+
+## 지금 화면
+
+오늘 개발 버전을 테스트용 가짜 데이터로 실행해서 찍은 화면입니다.
+
+**Coach: live advice for the current TFT game (sample board, gold and shop)**
+
+![Coach: live advice for the current TFT game (sample board, gold and shop)](/img/progress/tft/coach-desktop.png)
+
+**Tier list: team comps ranked by average placement from public MetaTFT stats**
+
+![Tier list: team comps ranked by average placement from public MetaTFT stats](/img/progress/tft/tier-desktop.png)
+
+**Emblems: the champions and comps that make best use of each trait emblem**
+
+![Emblems: the champions and comps that make best use of each trait emblem](/img/progress/tft/emblems-desktop.png)
+
+**Artifacts: which champion to give each artifact item, from community guides**
+
+![Artifacts: which champion to give each artifact item, from community guides](/img/progress/tft/artifacts-desktop.png)

@@ -13,10 +13,10 @@ description: 모든 프로젝트의 진행 상황. AI 에이전트 팀이 일한
 | 프로젝트 | 이번 주 합쳐진 변경 | 출시 준비 | 자세히 |
 |---|---|---|---|
 | **Fishing Bucket**<br/>낚시 기록과 오늘 밤 조건을 한눈에 보는 앱 | 9건 | 0 / 8 | [보기](/progress/fisherman) |
-| **Tile Floor Designer**<br/>방 사진에 실제 타일을 입혀 보고 견적까지 내는 앱 | 48건 | 0 / 8 | [보기](/progress/tile) |
+| **Tile Floor Designer**<br/>방 사진에 실제 타일을 입혀 보고 견적까지 내는 앱 | 50건 | 0 / 8 | [보기](/progress/tile) |
 | **SingK (가왕각)**<br/>노래를 녹음하면 실력 티어와 닮은 음색을 알려 주는 앱 | 4건 | 0 / 7 | [보기](/progress/singk) |
 | **TFT helper**<br/>전략 게임 TFT에서 매 라운드 무엇을 사고 어디에 둘지 알려 주는 데스크톱 도우미 | 2건 | - | [보기](/progress/tft) |
-| **AI Office**<br/>이 프로젝트들을 만드는 AI 에이전트 팀들의 관제실 | 4건 | - | [보기](/progress/ai-office) |
-| **Trading bot (연구)**<br/>매매 전략을 실제 시장 기록으로 시험하는 연구 프로젝트 | 3건 | - | [보기](/progress/trading) |
+| **AI Office**<br/>이 프로젝트들을 만드는 AI 에이전트 팀들의 관제실 | 5건 | - | [보기](/progress/ai-office) |
+| **Trading bot (연구)**<br/>매매 전략을 실제 시장 기록으로 시험하는 연구 프로젝트 | 4건 | - | [보기](/progress/trading) |
 
 출시 준비 숫자는 출시 전에 해결할 문제로 기록해 둔 항목 중 끝난 것의 수입니다.

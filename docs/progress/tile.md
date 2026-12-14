@@ -12,13 +12,13 @@ description: 방 사진에 실제 타일을 입혀 보고 견적까지 내는 �
 
 ## 이번 주
 
-지난 7일 동안 합쳐진 변경 **48건**, 검토를 기다리는 변경 **0건**.
+지난 7일 동안 합쳐진 변경 **50건**, 검토를 기다리는 변경 **0건**.
 
-- 화면을 닫은 뒤 포커스가 원래 버튼(수정, 이름 변경/삭제, 로그아웃, 지역 변경, 비교 항목 삭제)으로 돌아오도록 고쳐, 키보드와 화면 낭독기 사용이 훨씬 편해졌습니다.
-- 진행 막대와 단계 안내, 타일 범위 선택, 시공업체 사진 등이 이름이 붙은 목록·그룹으로 정리돼 접근성이 좋아졌습니다.
-- 버튼에 작업 중 표시(스피너)가 생겼고, "0개 타일", "0곳" 대신 로딩 표시가 나오며, 시공업체 목록의 빈 상태 오류도 고쳤습니다.
-- 로그인하지 않은 상태의 안내를 정리했습니다. 저장되지 않는다는 설명과 로그인 링크가 추가됐고, 이미 로그인한 방문자는 다시 로그인하지 않아도 되며, 저장된 지역의 우편번호도 제안합니다.
-- 슬레이트·그라우트 색상과 새 서체를 적용한 화면 디자인 개편, 렌더링 진행 단계 표시, 그리고 일일 조사와 문서 점검 등 내부 정리 작업도 함께 진행했습니다.
+- 로그아웃·내 정보·위치 편집·삭제 확인 창 등을 닫으면 키보드 포커스가 원래 버튼으로 돌아오도록 여러 화면을 고쳤습니다. 진행 표시줄도 키보드로 이동할 수 있게 했습니다.
+- 로그인하지 않은 상태의 흐름을 정리했습니다. 견적·타일러 찾기·측정 확인 화면에서 "저장되지 않는다"는 안내와 로그인 링크를 보여 주고, 이미 로그인한 방문자는 다시 로그인하지 않도록 했습니다.
+- 로딩 상태를 더 분명하게 했습니다. 버튼에 작업 중 표시를 넣고, "0개" 대신 불러오는 중 문구를 보여 주며, 렌더링 진행 단계에는 완료 표시를 넣었습니다.
+- 슬레이트·그라우트 색상, 새 글꼴, 측정값을 숫자 중심으로 보여 주는 화면 개편을 했고, 사용 방법·촬영 전 점검 등 여러 목록을 스크린 리더가 읽기 쉬운 형태로 바꿨습니다.
+- 내부 정리: 매일 밤 진행한 조사 기록, 자동 작업, 개발 도구 정비를 반영했습니다.
 
 ## 출시까지 남은 일
 
@@ -32,3 +32,31 @@ description: 방 사진에 실제 타일을 입혀 보고 견적까지 내는 �
 - ⬜ 결제 없음 (크레딧 팩이 표시만 됨)
 - ⬜ CI가 꺼져 있고 docs-site-sync 테스트가 실패 중
 - ⬜ 정식 개인정보처리방침
+
+## 지금 화면
+
+오늘 개발 버전을 테스트용 가짜 데이터로 실행해서 찍은 화면입니다.
+
+**Welcome: see tiles on your own walls before you buy, with a before/after preview**
+
+![Welcome: see tiles on your own walls before you buy, with a before/after preview](/img/progress/tile/welcome-mobile.png)
+
+**Home: your tiling projects and a button to start a new one**
+
+![Home: your tiling projects and a button to start a new one](/img/progress/tile/home-mobile.png)
+
+**Choose your tiles: the range with price per box and per square metre, sortable and filterable**
+
+![Choose your tiles: the range with price per box and per square metre, sortable and filterable](/img/progress/tile/tiles-mobile.png)
+
+**Preview and edit: before/after slider with tile, grout and pattern choices**
+
+![Preview and edit: before/after slider with tile, grout and pattern choices](/img/progress/tile/preview-mobile.png)
+
+**Estimate: tiles, grout and labour cost worked out from the room size**
+
+![Estimate: tiles, grout and labour cost worked out from the room size](/img/progress/tile/estimate-mobile.png)
+
+**Find a tiler: local tilers to send the project to (sample listings)**
+
+![Find a tiler: local tilers to send the project to (sample listings)](/img/progress/tile/tilers-mobile.png)

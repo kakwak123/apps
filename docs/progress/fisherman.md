@@ -14,11 +14,11 @@ description: 낚시 기록과 오늘 밤 조건을 한눈에 보는 앱. 매일 
 
 지난 7일 동안 합쳐진 변경 **9건**, 검토를 기다리는 변경 **1건**.
 
-- 밤 시간대 확인에 맞춘 조수표 스타일의 '오늘 밤' 화면과 도감 느낌의 글꼴로 앱 화면을 새로 디자인하고, 문서 첫 화면도 알기 쉽게 정리했습니다.
-- 어종 식별(fish-id)과 어획 기록(catch) 기능, 모바일 앱에 대해 품질 점검(QA)에서 나온 수정 사항을 반영해 안정성을 높였습니다.
-- 휴대폰으로 보낸 메시지를 몇 가지 간단한 질문을 거쳐 기획 요청으로 바꿔 주는 `/idea`와, 라벨만 달면 기획·계획 PR을 만들어 주는 `/spec-from-issue` 기능을 추가했습니다.
-- 기획 PR에 한국어 요약과 이름 붙은 링크가 들어가고, 기획 과정 사용법을 화면 캡처와 함께 한국어로 정리했습니다.
-- 내부 정비로 문서 빌드 환경을 지원 종료된 Node 20에서 Node 22로 올렸습니다.
+- 낚시 기록 화면을 새로 디자인했습니다. 오늘 밤 물때를 한눈에 보는 "Tonight" 화면을 물때표 스타일로 바꾸고, 도감 느낌의 글꼴을 적용했습니다.
+- 어종 판별과 조과(잡은 물고기) 기록 기능의 문서와 동작을 점검해 바로잡았습니다.
+- 모바일 앱의 규정·계획·소셜 기능 설명을 실제 동작에 맞게 고치고, 잘못 빠져 있던 낚시터 식별 정보(spot_id)를 복구했습니다.
+- 출시 준비 흐름을 개선했습니다. 휴대폰으로 보낸 아이디어가 몇 가지 간단한 질문을 거쳐 기능 명세 요청이 되고, 한국어 요약이 담긴 명세 PR이 만들어집니다.
+- 내부 정리로 문서 사이트 빌드를 Node 22로 올리고 문서 목차를 단순하게 정리했으며, 한국어 사용 안내서를 추가했습니다.
 
 ## 출시까지 남은 일
 
@@ -32,3 +32,27 @@ description: 낚시 기록과 오늘 밤 조건을 한눈에 보는 앱. 매일 
 - ⬜ 크래시 리포팅 없음
 - ⬜ 결제(Pro 구독) 미연동, 마이그레이션 045 미적용
 - ⬜ develop push CI가 11-25 이후 3초 만에 실패
+
+## 지금 화면
+
+오늘 개발 버전을 테스트용 가짜 데이터로 실행해서 찍은 화면입니다.
+
+**Tonight: the best fishing windows for a chosen spot and target, scored from swell, tide and light**
+
+![Tonight: the best fishing windows for a chosen spot and target, scored from swell, tide and light](/img/progress/fisherman/tonight-mobile.png)
+
+**Log & Share: post a catch or record a whole session, with your recent catches**
+
+![Log & Share: post a catch or record a whole session, with your recent catches](/img/progress/fisherman/log-mobile.png)
+
+**Feed: recent catches reported by other anglers nearby**
+
+![Feed: recent catches reported by other anglers nearby](/img/progress/fisherman/community-mobile.png)
+
+**You: your level, catch history and fishing sessions**
+
+![You: your level, catch history and fishing sessions](/img/progress/fisherman/profile-mobile.png)
+
+**Leaderboard: anglers ranked by points**
+
+![Leaderboard: anglers ranked by points](/img/progress/fisherman/leaderboard-mobile.png)

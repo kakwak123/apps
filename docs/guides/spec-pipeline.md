@@ -10,7 +10,7 @@ The usual way to use a coding agent is to describe a feature and let it write co
 
 | Step | What happens | Who does it |
 |---|---|---|
-| 1. Idea | Write a GitHub issue and add the `spec` label | You |
+| 1. Idea | Write a GitHub issue and add the `spec` label (the weekly scout can file up to two a week; I still approve) | You |
 | 2. Spec and plan | A cloud agent reads the code and opens a draft pull request with two documents | Agent |
 | 3. Approval | Read it, answer its questions, mark it ready | You |
 | 4. Build | Agents implement the plan one small task at a time, each as its own pull request | Agent |
@@ -33,6 +33,8 @@ Three things are enough:
 | Title | The thing you want, in one line | Guide: show tips for the conditions right now |
 | First paragraph | Who needs it, when, and why | Just before going fishing I want tips that match the tide and weather now |
 | Second paragraph | What to leave out this time | Making it a tab is not part of this |
+
+Your design rules belong in the issue as decisions (mine: who the audience is, little text, one accent colour), so every agent builds against them.
 
 One feature per issue. If you know the screen or file name, mention it; if not, don't worry, because the agent reads the code before it writes anything.
 
@@ -95,7 +97,7 @@ Two things worth doing here:
 
 ### C. Point your build agents at approved plans
 
-Whatever runs your builds (another scheduled task, or a session you start yourself) gets one rule at the top of its instructions: *if an approved plan has an unticked task, do the first one and nothing else; tick it when it is verified.*
+Whatever runs your builds (another scheduled task, or a session you start yourself) gets one rule at the top of its instructions: *if an approved plan has an unticked task, do the first one and nothing else; tick it when it is verified.* Mine continues: then issues labelled "release prep" that need no owner decision, then the backlog; and if a change is user-visible, update the project's docs site in the same pull request.
 
 ### D. Make it easy to see
 

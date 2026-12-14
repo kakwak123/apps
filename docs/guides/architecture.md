@@ -28,8 +28,14 @@ flowchart TB
   subgraph pc["My PC"]
     office["AI Office<br/><small>teams, board, inbox</small>"]
     build["Build agents<br/><small>Claude Code, one worktree per team</small>"]
-    review["Reviewer<br/><small>a different model</small>"]
+    review["Reviewer<br/><small>a different model, short review</small>"]
+    scout["Weekly scout<br/><small>AI Office floor</small>"]
+    phone["Virtual Android phone<br/><small>real backend</small>"]
     interactive["Claude Code session<br/><small>work I direct by hand</small>"]
+  end
+
+  subgraph hub["Kakwak Apps hub"]
+    progress["Progress pages<br/><small>daily, with screenshots</small>"]
   end
 
   me -- "writes" --> issue
@@ -38,11 +44,16 @@ flowchart TB
   me -- "reads, approves" --> specpr
   specpr -- "merges into" --> plan
   office -- "runs" --> build
+  scout -- "files at most two ideas" --> issue
+  build -- "checks UI on" --> phone
+  phone -- "pass, then review" --> pr
   plan -- "next unticked task" --> build
   build -- "opens" --> pr
   interactive -- "opens" --> pr
   review -- "reviews" --> pr
   pr -- "checks pass + approved" --> dev
+  dev -- "summarised daily" --> progress
+  me -- "beta-tests on a real phone" --> dev
   me -- "promotes" --> main
   dev --> main
 ```
@@ -54,8 +65,10 @@ flowchart TB
 | Spec agent | Claude cloud, started by a label on an issue | Reads the code, writes the spec and plan, opens a draft pull request | No |
 | Build agents | My PC, started by AI Office on a schedule | Implement one task from an approved plan, in their own worktree | No |
 | Interactive session | My PC, when I'm at the keyboard | Anything I direct by hand: investigations, one-off fixes, setup | No |
-| Reviewer | My PC, every half hour | A different model reads each open pull request's diff and approves or asks for changes | Only when its conditions hold |
-| Nightly audit | My PC, once a night | Re-checks recent agent work for claims with nothing behind them and opens fix pull requests | No |
+| Reviewer | My PC, every half hour | A different model (Gemini) gives a short review of each open pull request, from the diff, the pull request text and the check results given inline. It explores no files and runs no tests, and has a daily cap because its plan is shared | Only when its conditions hold |
+| Weekly scout | My PC, an AI Office floor, once a week | Reads Reddit digest emails, Hacker News and official changelogs, writes a report, and files at most two ideas as `spec` issues. I approve before anything is built | No |
+| Nightly audit | My PC, once a night ("AGY Code Audit (nightly)") | Claude Opus, read-only, looks for claims with nothing behind them and opens fix pull requests | No |
+| Progress pages | This site, daily | Merged work summarised, the release checklist, and weekly screenshots of each app's development build run with test data | No |
 | Me | Anywhere, phone included | Ideas, approvals, anything that costs money or can't be undone, promoting to main | Yes |
 
 ## The gate
@@ -66,6 +79,7 @@ A pull request merges only when all of these are true:
 2. A reviewer that is not the author approved it at the latest commit.
 3. It has no conflicts.
 4. It targets the development branch, not main.
+5. If the change is user-visible, it was checked on a virtual Android phone against the real backend before review. I also beta-test on a real phone.
 
 Anything that deploys when merged is opened as a draft, so a person has to press the button.
 
@@ -76,7 +90,8 @@ The gate above is how the app repositories work. The repository behind this site
 ## Why it's shaped this way
 
 - **Cloud for writing documents, PC for building.** The spec agent only needs the repository, so it can run anywhere and from my phone. Building needs installed dependencies, emulators and local services, which live on the PC.
-- **Two models.** The model that wrote a change brings the same blind spots to reviewing it. A different model doesn't.
+- **Two models.** The model that wrote a change brings the same blind spots to reviewing it. A different model doesn't. Claude does everything else, and the second model only reviews.
+- **A phone, not just a screenshot.** Beta testing on a real phone found a backend that was down, test accounts in the feed and contradictory screens, none of which web screenshots with test data had shown.
 - **Plans as files.** A plan in the repository survives across sessions and across agents, and it gets reviewed like code.
 - **One small task per run.** Small pull requests are easy to review and cheap to throw away.
 

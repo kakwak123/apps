@@ -24,6 +24,12 @@ I'm one developer with several projects. AI agents write most of the code; my jo
 - **A virtual Android phone** that checks user-visible changes against the real backend before review, and my own real phone for beta testing.
 - **GitHub** as the place where everything meets: issues for ideas, pull requests for every change, checks that must pass.
 
+## How the docs stay current
+
+- **Automatic:** the [progress pages](/progress) are rebuilt every morning from the work merged in the last seven days and from issues labelled `출시 준비` (release prep), which form each project's release checklist. Screenshots there are retaken weekly.
+- **With the change:** when an agent team changes something users can see, the same pull request updates that project's docs site. Screenshots come from the virtual phone run that checked the change.
+- **Which page for what:** Fishing Bucket keeps the full list on its docs site, in [How these docs stay up to date](https://kakwak123.github.io/fisherman/docs/app/keeping-current).
+
 ## What this is not
 
 It isn't hands-off. Agents make confident mistakes, so nothing merges without a review by a different model, and the important decisions come back to me as questions. It also isn't free: agent runs use up a subscription's limits quickly when many run at once.

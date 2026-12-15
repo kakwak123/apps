@@ -16,6 +16,20 @@ const config: Config = {
   i18n: { defaultLocale: 'en', locales: ['en'] },
   markdown: { mermaid: true, hooks: { onBrokenMarkdownLinks: 'throw' } },
   themes: ['@docusaurus/theme-mermaid'],
+  // Structured data for search engines (schema.org WebSite).
+  headTags: [
+    {
+      tagName: 'script',
+      attributes: { type: 'application/ld+json' },
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: 'Kakwak Apps',
+        url: 'https://kakwak123.github.io/apps/',
+        description: 'The Android apps Kakwak is building and getting ready to release.',
+      }),
+    },
+  ],
   presets: [
     [
       'classic',
@@ -28,6 +42,8 @@ const config: Config = {
     ],
   ],
   themeConfig: {
+    // Shown when a page link is shared (Open Graph and Twitter card), unless the page sets its own image.
+    image: 'img/social-card.png',
     colorMode: { defaultMode: 'light', disableSwitch: true, respectPrefersColorScheme: false },
     navbar: {
       title: 'Kakwak',
@@ -66,6 +82,7 @@ const config: Config = {
             { label: 'From idea to shipped feature', to: '/guides/spec-pipeline' },
             { label: 'Set it up yourself', to: '/guides/setup' },
             { label: 'Rules that keep agents honest', to: '/guides/agent-rules' },
+            { label: 'Release checklists', to: '/guides/release-checklist' },
           ],
         },
         {

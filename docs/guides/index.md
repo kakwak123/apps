@@ -15,6 +15,7 @@ I'm one developer with several projects. AI agents write most of the code; my jo
 | [From idea to shipped feature](/guides/spec-pipeline) | Write an idea as a GitHub issue. An agent turns it into a spec and a plan for you to approve. Other agents then build it one small task at a time. |
 | [Set up the spec pipeline yourself](/guides/setup) | The copy-and-paste version: the skill file, the cloud task prompt, the trigger and the first test. About twenty minutes. |
 | [Rules that keep agents honest](/guides/agent-rules) | The handful of rules that stopped most of my agent problems: separate folders, pull requests only, a second model as reviewer, and proof for every claim. |
+| [Release checklists](/guides/release-checklist) | Twenty legal and compliance checks before an app goes to the store, and seventeen before a website launches. Each says what "done" means, with links to the official rules. |
 
 ## What I use
 

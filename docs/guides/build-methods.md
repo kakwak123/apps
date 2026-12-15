@@ -315,6 +315,8 @@ My answer was "mix 1 and 3": the illustrated look of the first with the pier, bu
 - Text and brand names are spelled out exactly in the brief, and any mockup that misspells them is thrown away.
 - The prompts are saved next to the images, so any picture can be made again or changed on purpose.
 
+**A whole app this way.** In December 2026 Fishing Bucket's icon, sign-in screen and four main tabs were all redesigned like this in one day, under one set of rules for its 40 to 60 year old users. The result, with target mockups next to the built screens, is on [its app page](/bucket) and its [docs site](https://kakwak123.github.io/fisherman/docs/app/redesign-2026-12).
+
 ---
 
 ## One feature, all the way through

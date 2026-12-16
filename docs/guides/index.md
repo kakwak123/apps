@@ -21,16 +21,16 @@ I'm one developer with several projects. AI agents write most of the code; my jo
 
 - **[Claude Code](https://claude.com/claude-code)** on my PC for the work I direct by hand.
 - **Claude Code cloud sessions and scheduled tasks** for work that should run without my PC: an agent in the cloud clones the repository, works on its own branch, and opens a pull request.
-- **A second model** (Gemini) that does a short review of every pull request from the diff alone. Claude does everything else.
+- **A second model** (Gemini) that does a short review of every pull request in the app repositories from the diff alone. Claude does everything else. *(Corrected 2026-12-17: this site's own repository is an exception, see [the note on the gate](/guides/architecture#the-gate).)*
 - **A virtual Android phone** that checks user-visible changes against the real backend before review, and my own real phone for beta testing.
 - **GitHub** as the place where everything meets: issues for ideas, pull requests for every change, checks that must pass.
 
 ## How the docs stay current
 
-- **Automatic:** the [progress pages](/progress) are rebuilt every morning from the work merged in the last seven days and from issues labelled `출시 준비` (release prep), which form each project's release checklist. Screenshots there are retaken weekly.
+- **Automatic:** the [progress pages](/progress) are rebuilt every morning from the work merged in the last seven days and from issues labelled `출시 준비` (release prep), which form each project's release checklist. Screenshots there are meant to be retaken weekly; so far there is one set, taken on 2026-12-14. *(Corrected 2026-12-17: the project pages said the screenshots were taken "today".)*
 - **With the change:** when an agent team changes something users can see, the same pull request updates that project's docs site. Screenshots come from the virtual phone run that checked the change.
 - **Which page for what:** Fishing Bucket keeps the full list on its docs site, in [How these docs stay up to date](https://kakwak123.github.io/fisherman/docs/app/keeping-current).
 
 ## What this is not
 
-It isn't hands-off. Agents make confident mistakes, so nothing merges without a review by a different model, and the important decisions come back to me as questions. It also isn't free: agent runs use up a subscription's limits quickly when many run at once.
+It isn't hands-off. Agents make confident mistakes, so in the app repositories nothing is meant to merge without a review by a different model, and the important decisions come back to me as questions. It also isn't free: agent runs use up a subscription's limits quickly when many run at once.

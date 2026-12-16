@@ -6,7 +6,7 @@ description: Six ways of building with AI agents, each shown from the first step
 
 # Every way I build, start to finish
 
-There isn't one workflow. There are six, and which one I use depends on how well I know what I want and whether I'm at the keyboard. They all end at the same place: a pull request that a different model reviews before it merges. User-visible changes are also run on a virtual Android phone first, and a new or redesigned screen starts from a picture: see [Design first](#design-first-ai-mockups-as-the-target).
+There isn't one workflow. There are six, and which one I use depends on how well I know what I want and whether I'm at the keyboard. They all end at the same place: a pull request that a different model reviews before it merges. (This site's own repository has not always followed that: see [the note on the gate](/guides/architecture#the-gate). *Added 2026-12-17.*) User-visible changes are also run on a virtual Android phone first, and a new or redesigned screen starts from a picture: see [Design first](#design-first-ai-mockups-as-the-target).
 
 ## Which one, when
 
@@ -266,7 +266,7 @@ flowchart TD
 1. A job runs every half hour and looks at open pull requests.
 2. The reviewer is always a different model from the author (Gemini, through the Antigravity command-line tool). It gets the diff, the pull request text and the check results inline, not the author's summary. It explores no files and runs no tests, and it has a daily cap because its plan is shared. Claude does all the other work.
 3. If it asks for changes, the author fixes it or explains why not, and the reviewer looks again. After three such rounds on one pull request it stops and waits for me. *(Corrected 2026-12-15: this said "one round". One review and one reply is the rule inside an AI Office run, in method 4; this half-hourly job allows three.)*
-4. It merges only when: checks pass, the reviewer approved at the latest commit, there are no conflicts, and the target is the development branch.
+4. It merges only when: checks pass, the reviewer approved at the latest commit, there are no conflicts, and the target is the development branch. *(Added 2026-12-17: "checks pass" only protects a repository whose checks really run. The [progress pages](/progress) list CI as an open problem for Tile Floor Designer, SingK and Fishing Bucket, so there this condition guards less than it sounds.)*
 5. Once a night, a separate audit (Claude Opus, read-only; "AGY Code Audit (nightly)") re-checks recent work for claims with nothing behind them and opens fix pull requests.
 6. Promoting the development branch to main is mine to do.
 

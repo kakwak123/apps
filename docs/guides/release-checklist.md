@@ -6,7 +6,7 @@ description: Two checklists every Kakwak app and website goes through before it 
 
 # Release checklists
 
-Every Kakwak app runs through the first list before it goes to the Google Play Store, and every website (this hub, the docs sites, an app's landing page) runs through the second before it launches. An agent does the first pass on each item and I check what it found. The notes say what "done" means for a small Android app made in Australia.
+From now on, every Kakwak app is to run through the first list before it goes to the Google Play Store, and every website (this hub, the docs sites, an app's landing page) through the second before it launches. The plan is that an agent does the first pass on each item and I check what it found. *(Corrected 2026-12-17: this was written as if it were already the practice. The lists were added on 2026-12-16, no app has been released yet, and this hub was public before the second list existed and has not been taken through it.)* The notes say what "done" means for a small Android app made in Australia.
 
 These are checklists, not legal advice. The links go to the official pages, which are the ones to read when an item really applies.
 

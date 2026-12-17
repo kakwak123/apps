@@ -23,6 +23,8 @@ description: 전략 게임 TFT에서 매 라운드 무엇을 사고 어디에 �
 
 2026-12-14에 개발 버전을 테스트용 가짜 데이터로 실행해서 찍은 화면입니다. *(정정 2026-12-17: "오늘" 찍었다고 적혀 있었지만, 이 그림들은 2026-12-14에 한 번 올린 뒤로 바뀌지 않았습니다.)*
 
+*(정정 2026-12-18: 모든 화면이 가짜 데이터는 아닙니다. 코치 화면은 예시 보드이지만, 티어 화면은 2026-12-14에 MetaTFT에서 받아 온 공개 통계를 보여 줍니다.)*
+
 **Coach: live advice for the current TFT game (sample board, gold and shop)**
 
 ![Coach: live advice for the current TFT game (sample board, gold and shop)](/img/progress/tft/coach-desktop.png)

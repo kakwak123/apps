@@ -21,9 +21,9 @@ I'm one developer with several projects. AI agents write most of the code; my jo
 
 - **[Claude Code](https://claude.com/claude-code)** on my PC for the work I direct by hand.
 - **Claude Code cloud sessions and scheduled tasks** for work that should run without my PC: an agent in the cloud clones the repository, works on its own branch, and opens a pull request.
-- **A second model** (Gemini) that does a short review of every pull request in the app repositories from the diff alone. Claude does everything else. *(Corrected 2026-12-17: this site's own repository is an exception, see [the note on the gate](/guides/architecture#the-gate).)*
+- **A second model** (Gemini) that does a short review of open pull requests in the app repositories, from the diff, the pull request text and the check results, up to a daily cap. Claude does everything else. *(Corrected 2026-12-18: this said "every pull request ... from the diff alone". The reviewer also gets the pull request text and the check results, and its daily cap means not every pull request is certain to be reviewed.)* *(Corrected 2026-12-17: this site's own repository is an exception, see [the note on the gate](/guides/architecture#the-gate).)*
 - **A virtual Android phone** that checks user-visible changes against the real backend before review, and my own real phone for beta testing.
-- **GitHub** as the place where everything meets: issues for ideas, pull requests for every change, checks that must pass.
+- **GitHub** as the place where everything meets: issues for ideas, pull requests for every change, and automated checks on them. *(Corrected 2026-12-18: this said "checks that must pass". Checks run where CI is working, but they are not enforced everywhere: this site's main branch has no branch protection, and the [progress pages](/progress) list CI as an open problem for Tile Floor Designer, SingK and Fishing Bucket.)*
 
 ## How the docs stay current
 

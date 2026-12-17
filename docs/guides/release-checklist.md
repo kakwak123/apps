@@ -1,7 +1,7 @@
 ---
 title: Release checklists
 slug: /guides/release-checklist
-description: Two checklists every Kakwak app and website goes through before it goes public - twenty legal and compliance checks before a store release, and seventeen checks before a website launch.
+description: Two checklists every Kakwak app and website is meant to go through before it goes public (added 2026-12-16, not yet used for a release) - twenty legal and compliance checks before a store release, and seventeen checks before a website launch.
 ---
 
 # Release checklists

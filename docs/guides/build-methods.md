@@ -199,7 +199,7 @@ To see where every feature request is, the spec board lists them with their stag
 
 ![The spec board: one request with its stage, links to the spec, plan and pull request, and an approve button](/img/guides/ai-office-board.png)
 
-**Checking it on a phone.** Web screenshots with test data missed problems that beta testing on a real phone found: a backend that was down, test accounts in the feed, contradictory screens. So a user-visible change is now checked on a virtual Android phone against the real backend before review, and I beta-test on a real phone. The daily [progress pages](/progress) show the merged work, the release checklist and weekly screenshots of each app's development build.
+**Checking it on a phone.** Web screenshots with test data missed problems that beta testing on a real phone found: a backend that was down, test accounts in the feed, contradictory screens. So a user-visible change is now checked on a virtual Android phone against the real backend before review, and I beta-test on a real phone. The daily [progress pages](/progress) show the merged work, the release checklist and, for four of the six projects, screenshots of the development build. *(Corrected 2026-12-18: this said "weekly screenshots of each app's development build". The screenshots are meant to be retaken weekly, but so far there is one set, taken on 2026-12-14.)*
 
 **Where it stops working:** the computer has to be on, and a daily spending limit pauses automatic runs when it's reached.
 

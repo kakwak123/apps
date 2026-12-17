@@ -6,7 +6,7 @@ description: The architecture of a one-person, many-agent setup - where ideas en
 
 # How the pieces fit together
 
-Everything meets in GitHub. Ideas go in as issues, every change comes out as a pull request, and nothing reaches a main branch without passing the same gate.
+Everything meets in GitHub. Ideas go in as issues, every change comes out as a pull request, and in the app repositories nothing is meant to reach a main branch without passing the same gate. *(Corrected 2026-12-18: this said "nothing reaches a main branch without passing the same gate". The gate is not enforced everywhere; see the notes under [The gate](#the-gate).)*
 
 ```mermaid
 flowchart TB
@@ -35,7 +35,7 @@ flowchart TB
   end
 
   subgraph hub["Kakwak Apps hub"]
-    progress["Progress pages<br/><small>daily, with screenshots</small>"]
+    progress["Progress pages<br/><small>daily, screenshots from 2026-12-14</small>"]
   end
 
   me -- "writes" --> issue
@@ -68,7 +68,7 @@ flowchart TB
 | Reviewer | My PC, every half hour | A different model (Gemini) gives a short review of each open pull request, from the diff, the pull request text and the check results given inline. It explores no files and runs no tests, and has a daily cap because its plan is shared | Only when its conditions hold |
 | Weekly scout | My PC, an AI Office floor, once a week | Reads Reddit digest emails, Hacker News and official changelogs, writes a report, and files at most two ideas as `spec` issues. I approve before anything is built | No |
 | Nightly audit | My PC, once a night ("AGY Code Audit (nightly)") | Claude Opus, read-only, looks for claims with nothing behind them and opens fix pull requests | No |
-| Progress pages | This site, daily | Merged work summarised, the release checklist, and weekly screenshots of each app's development build run with test data | No |
+| Progress pages | This site, daily | Merged work summarised, the release checklist, and screenshots of the development builds of four of the six projects (AI Office and the trading bot have none). The screenshots are meant to be retaken weekly; so far there is one set, taken on 2026-12-14. *(Corrected 2026-12-18: this said "weekly screenshots of each app's development build run with test data".)* | No |
 | Me | Anywhere, phone included | Ideas, approvals, anything that costs money or can't be undone, promoting to main | Yes |
 
 ## The gate
@@ -79,7 +79,7 @@ A pull request merges only when all of these are true:
 2. A reviewer that is not the author approved it at the latest commit.
 3. It has no conflicts.
 4. It targets the development branch, not main.
-5. If the change is user-visible, it was checked on a virtual Android phone against the real backend before review. I also beta-test on a real phone.
+5. If the change is user-visible, it was checked on a virtual Android phone against the real backend before review. I also beta-test on a real phone. *(Added 2026-12-18: this is the rule as intended; this site holds no record that every user-visible change went through it. "Real backend" means the backend the development build has: per the [progress pages](/progress), Tile Floor Designer's AI render is still a mock and SingK's server runs only on my PC.)*
 
 Anything that deploys when merged is opened as a draft, so a person has to press the button.
 

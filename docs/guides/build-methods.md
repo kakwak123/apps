@@ -6,7 +6,7 @@ description: Six ways of building with AI agents, each shown from the first step
 
 # Every way I build, start to finish
 
-There isn't one workflow. There are six, and which one I use depends on how well I know what I want and whether I'm at the keyboard. They all end at the same place: a pull request that a different model reviews before it merges. (This site's own repository has not always followed that: see [the note on the gate](/guides/architecture#the-gate). *Added 2026-12-17.*) User-visible changes are also run on a virtual Android phone first, and a new or redesigned screen starts from a picture: see [Design first](#design-first-ai-mockups-as-the-target).
+There isn't one workflow. There are six, and which one I use depends on how well I know what I want and whether I'm at the keyboard. They all end at the same place: a pull request that a different model reviews before it merges. (This site's own repository has not always followed that: see [the note on the gate](/guides/architecture#the-gate). *Added 2026-12-17.* The reviewer also has a daily cap, so a review of every pull request is the intent, not a guarantee. *Added 2026-12-19.*) User-visible changes are also run on a virtual Android phone first, and a new or redesigned screen starts from a picture: see [Design first](#design-first-ai-mockups-as-the-target).
 
 ## Which one, when
 

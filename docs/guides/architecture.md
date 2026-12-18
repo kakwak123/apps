@@ -87,6 +87,8 @@ Anything that deploys when merged is opened as a draft, so a person has to press
 The gate above is how the app repositories work. The repository behind this site has no development branch: its pull requests go straight to main and the site deploys on merge. Pull requests #1 to #8 were not drafts and ran no automated checks, and #2 to #8 had no reviewer approval before they merged. Since 2026-12-15 a type check and a full site build, which also catches broken links, run on every pull request here.
 
 *Corrected 2026-12-17:* this said a pull request "has to pass" those checks. They run, and they passed on #9 to #15, but main has no branch protection, so nothing blocks a merge when they fail. It also said #1 had no reviewer approval; it had one. Of #9 to #15, none was a draft, the reviewer approved #9, #10 and #15, and #11 to #14 merged without a reviewer approval (#13 and #14 with no review at all).
+
+*Updated 2026-12-19:* #16 to #19 were not drafts either. The checks passed on each, and the reviewer approved each at its last commit before it merged (#17 and #19 after first asking for changes). The commit message of #19 said the daily update brought "fresh screenshots"; it changed no screenshots.
 :::
 
 ## Why it's shaped this way

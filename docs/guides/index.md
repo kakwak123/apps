@@ -27,7 +27,7 @@ I'm one developer with several projects. AI agents write most of the code; my jo
 
 ## How the docs stay current
 
-- **Automatic:** the [progress pages](/progress) are rebuilt every morning from the work merged in the last seven days and from issues labelled `출시 준비` (release prep), which form each project's release checklist. Screenshots there are meant to be retaken weekly; so far there is one set, taken on 2026-12-14. *(Corrected 2026-12-17: the project pages said the screenshots were taken "today".)*
+- **Automatic:** the [progress pages](/progress) are rebuilt every morning from the work merged in the last seven days and from issues labelled `출시 준비` (release prep), which form each project's release checklist. Screenshots there are meant to be retaken weekly; so far there is one set, taken on 2026-12-14. *(Corrected 2026-12-17: the project pages said the screenshots were taken "today".)* *(Added 2026-12-19: the script that rebuilds them is not in this repository, and a rebuild has overwritten earlier corrections on those pages, which were then put back by hand in #19. Until the script is changed, a correction there can disappear again.)*
 - **With the change:** when an agent team changes something users can see, the same pull request updates that project's docs site. Screenshots come from the virtual phone run that checked the change.
 - **Which page for what:** Fishing Bucket keeps the full list on its docs site, in [How these docs stay up to date](https://kakwak123.github.io/fisherman/docs/app/keeping-current).
 

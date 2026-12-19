@@ -89,6 +89,8 @@ The gate above is how the app repositories work. The repository behind this site
 *Corrected 2026-12-17:* this said a pull request "has to pass" those checks. They run, and they passed on #9 to #15, but main has no branch protection, so nothing blocks a merge when they fail. It also said #1 had no reviewer approval; it had one. Of #9 to #15, none was a draft, the reviewer approved #9, #10 and #15, and #11 to #14 merged without a reviewer approval (#13 and #14 with no review at all).
 
 *Updated 2026-12-19:* #16 to #19 were not drafts either. The checks passed on each, and the reviewer approved each at its last commit before it merged (#17 and #19 after first asking for changes). The commit message of #19 said the daily update brought "fresh screenshots"; it changed no screenshots.
+
+*Updated 2026-12-20:* #20 and #21 were not drafts either. The check passed on each, and the reviewer approved each at its last commit before it merged (#21 after first asking for changes). The first commit of #21 said "fresh screenshots" again, and #21 changed no screenshots either: it touched seven Markdown files and no image. That sentence is fixed text written by the script that rebuilds the progress pages, which is not in this repository, so expect it on every daily update until the script is changed. Merged commit messages are left as they are; this note is the correction. The review and check records in this note are on GitHub, not in this repository: they were read on 2026-12-20 from pull requests #16 to #21 (`gh pr view <number> --json isDraft,reviews,statusCheckRollup,commits`).
 :::
 
 ## Why it's shaped this way

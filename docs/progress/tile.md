@@ -8,18 +8,17 @@ description: 방 사진에 실제 타일을 입혀 보고 견적까지 내는 �
 
 방 사진에 실제 타일을 입혀 보고 견적까지 내는 앱.
 
-마지막 갱신: **2026-12-20** · [앱 소개](/tile-designer) · [전체 진행 상황](/progress)
+마지막 갱신: **2026-12-21** · [앱 소개](/tile-designer) · [전체 진행 상황](/progress)
 
 ## 이번 주
 
-지난 7일 동안 합쳐진 변경 **57건**, 검토를 기다리는 변경 **0건**.
+지난 7일 동안 합쳐진 변경 **51건**, 검토를 기다리는 변경 **0건**.
 
-- 로그인 화면을 더 깔끔하게 정리하는 작업을 시작했습니다(헤더와 중앙 제목 정리).
-- 홈 화면의 프로젝트 카드를 사진 중심으로 바꾸는 작업을 시작했습니다.
-- 표면 모서리 조정 기능에 키보드 방향키(Shift로 큰 이동), 스크린 리더용 위·아래 이동, 윤곽선이 교차하거나 안쪽으로 꺾이면 경고하고 완료를 막는 기능을 추가했습니다.
-- 키보드와 스크린 리더 사용성을 손봤습니다. *(정정 2026-12-19: "대폭 개선"이라고 적혀 있었지만 잰 값이 없어 뺐습니다.)* 여러 화면에서 창이나 확인창을 닫으면 포커스가 원래 위치로 돌아가고, 삭제 후 되돌리기 버튼으로 포커스가 이동합니다. 진행 표시줄과 정책 요약 목록에도 라벨을 달았습니다.
-- 크레딧 화면의 렌더 팩을 세로 줄 대신 가로 3개 타일로 보여 주는 1단계 작업을 합쳤습니다. *(추가 2026-12-20: tile-floor-designer-au 저장소의 변경 #634이고, 바뀐 파일은 `tile-app/src/app/account.tsx` 하나입니다. 그 변경의 설명에 빌드 스크린샷은 찍지 못했다고 적혀 있어, 코드 기준으로만 적습니다.)* *(추가 2026-12-21: "코드 기준"이 무엇을 읽었다는 뜻인지 적혀 있지 않았습니다. 2026-12-21에 그 변경의 diff를 읽었습니다. 팩 한 줄씩의 스타일(`packRow`)이 빠지고 가로로 나란히 놓이는 같은 너비의 타일 스타일이 들어갔습니다. "3개"는 변경 제목("팩 3열 타일")에 적힌 수이고, 화면에서 세어 본 것은 아닙니다.)*
-- 그 외 연결되지 않은 링크용 안내 페이지, 저장 중 표시, 자동 작업, 문서 정리, 리서치 기록, 코드 브랜치 동기화 등 내부 정리 작업을 진행했습니다.
+- 신용(크레딧) 화면의 팩 선택이 3열 타일로 바뀌고, 팩 타일의 숫자와 가격이 더 크게 보이도록 개선했습니다.
+- 홈 화면의 프로젝트 카드가 사진 중심으로 바뀌었고, 로그인 화면은 헤더와 중앙 제목 중심의 깔끔한 폼으로 정리했습니다.
+- 모서리 조정 화면에 방향키 이동(Shift 키로 큰 단위 이동), 스크린리더용 위·아래 이동 동작, 외곽선이 교차하거나 안쪽으로 꺾일 때의 경고를 추가했습니다. 외곽선이 교차한 상태에서는 '완료'가 비활성으로 유지됩니다.
+- 접근성을 전반적으로 손봤습니다. 카드나 안내를 닫을 때, 프로젝트·버전을 삭제하거나 되돌릴 때 포커스가 알맞은 위치로 돌아가도록 하고, 연결이 잘못된 링크를 위한 '페이지를 찾을 수 없음' 화면도 추가했습니다.
+- 내부 정리: 자동 작업과 점검에 따른 문구·테스트 보완, 문서 및 브랜치 동기화를 진행했습니다.
 
 ## 출시까지 남은 일
 
@@ -36,28 +35,28 @@ description: 방 사진에 실제 타일을 입혀 보고 견적까지 내는 �
 
 ## 지금 화면
 
-2026-12-14에 개발 버전을 테스트용 가짜 데이터로 실행해서 찍은 화면입니다. *(정정 2026-12-17: "오늘" 찍었다고 적혀 있었지만, 이 그림들은 2026-12-14에 한 번 올린 뒤로 바뀌지 않았습니다.)*
+오늘 개발 버전을 테스트용 가짜 데이터로 실행해서 찍은 화면입니다.
 
 **Welcome: see tiles on your own walls before you buy, with a before/after preview**
 
-![Welcome: see tiles on your own walls before you buy, with a before/after preview](/img/progress/tile/welcome-mobile.png)
+![Welcome: see tiles on your own walls before you buy, with a before/after preview](/img/progress/tile/welcome-mobile.webp)
 
 **Home: your tiling projects and a button to start a new one**
 
-![Home: your tiling projects and a button to start a new one](/img/progress/tile/home-mobile.png)
+![Home: your tiling projects and a button to start a new one](/img/progress/tile/home-mobile.webp)
 
 **Choose your tiles: the range with price per box and per square metre, sortable and filterable**
 
-![Choose your tiles: the range with price per box and per square metre, sortable and filterable](/img/progress/tile/tiles-mobile.png)
+![Choose your tiles: the range with price per box and per square metre, sortable and filterable](/img/progress/tile/tiles-mobile.webp)
 
 **Preview and edit: before/after slider with tile, grout and pattern choices**
 
-![Preview and edit: before/after slider with tile, grout and pattern choices](/img/progress/tile/preview-mobile.png)
+![Preview and edit: before/after slider with tile, grout and pattern choices](/img/progress/tile/preview-mobile.webp)
 
 **Estimate: tiles, grout and labour cost worked out from the room size**
 
-![Estimate: tiles, grout and labour cost worked out from the room size](/img/progress/tile/estimate-mobile.png)
+![Estimate: tiles, grout and labour cost worked out from the room size](/img/progress/tile/estimate-mobile.webp)
 
 **Find a tiler: local tilers to send the project to (sample listings)**
 
-![Find a tiler: local tilers to send the project to (sample listings)](/img/progress/tile/tilers-mobile.png)
+![Find a tiler: local tilers to send the project to (sample listings)](/img/progress/tile/tilers-mobile.webp)

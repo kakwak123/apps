@@ -14,7 +14,7 @@ flowchart TB
 
   subgraph gh["GitHub"]
     issue["Issue<br/><small>label: spec</small>"]
-    specpr["Draft pull request<br/><small>spec + plan</small>"]
+    specpr["Pull request, ready for review<br/><small>spec + plan</small>"]
     plan["Approved plan<br/><small>on the development branch</small>"]
     pr["Pull request<br/><small>one small task</small>"]
     dev["Development branch"]
@@ -62,7 +62,7 @@ flowchart TB
 
 | Part | Runs where | Job | Can it merge? |
 |---|---|---|---|
-| Spec agent | Claude cloud, started by a label on an issue | Reads the code, writes the spec and plan, opens a draft pull request | No |
+| Spec agent | Claude cloud, started by a label on an issue | Reads the code, writes the spec and plan, opens a pull request ready for review (a draft only when it needs money, accounts, live migrations or secrets). Since 2026-12-21 the cross-reviewer's approval counts as mine | No |
 | Build agents | My PC, started by AI Office on a schedule | Implement one task from an approved plan, in their own worktree | No |
 | Interactive session | My PC, when I'm at the keyboard | Anything I direct by hand: investigations, one-off fixes, setup | No |
 | Reviewer | My PC, every half hour | A different model (Gemini) gives a short review of each open pull request, from the diff, the pull request text and the check results given inline. It explores no files and runs no tests, and has a daily cap because its plan is shared | Only when its conditions hold |

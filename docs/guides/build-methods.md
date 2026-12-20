@@ -14,7 +14,7 @@ There isn't one workflow. There are six, and which one I use depends on how well
 |---|---|---|---|---|
 | 1 | [By hand in Claude Code](#1-by-hand-in-claude-code) | You're exploring, fixing one thing, or setting something up | Direct every step | Your computer |
 | 2 | [Plan first, then build](#2-plan-first-then-build) | The change touches several files and you want to agree on the approach | Approve a plan, then watch | Your computer |
-| 3 | [Spec from an issue](#3-spec-from-an-issue-in-the-cloud) | You have an idea and no time, or only your phone | Write an issue, approve a draft | Claude cloud |
+| 3 | [Spec from an issue](#3-spec-from-an-issue-in-the-cloud) | You have an idea and no time, or only your phone | Write an issue; a reviewer agent approves it | Claude cloud |
 | 4 | [Scheduled teams](#4-scheduled-teams-in-ai-office) | There's an approved plan or a backlog to work through | Nothing until the inbox asks | Your computer |
 | 5 | [Many agents at once](#5-many-agents-at-once) | The same job across many repositories or many angles | Set the rules once, read the report | Your computer |
 | 6 | [The review gate](#6-the-review-gate-every-method-ends-here) | Always | Decide what the reviewer couldn't | GitHub |
@@ -131,9 +131,9 @@ sequenceDiagram
   App->>GH: issue with the spec label
   GH->>Cloud: label added (webhook)
   Cloud->>Cloud: reads the code, writes spec and plan
-  Cloud->>GH: draft pull request with open questions
+  Cloud->>GH: pull request (ready, not draft) with open questions
   Cloud->>Me: email with the links
-  Me->>GH: answer questions, Ready for review
+  GH->>GH: AGY reviews; its approval counts as mine
   GH->>GH: review gate merges, plan is approved
 ```
 
@@ -151,7 +151,7 @@ sequenceDiagram
 
    ![The cloud session's own summary: it opened a draft pull request with a spec and a nine-task plan and wrote no feature code](/img/guides/cloud-session.png)
 
-4. You get a draft pull request with the spec, the plan and a list of open questions. You read it and press **Ready for review**, or comment with what to change.
+4. You get a pull request, ready for review, with the spec, the plan and a list of open questions. Since 2026-12-21 the cross-reviewer (AGY) reviews it, and its approval counts as mine. You can still read it and comment with what to change. A spec that needs money, an account, a live database migration, secrets or CI files, or a SingTutor scoring change still opens as a draft and waits for me to press **Ready for review**.
 5. Once it merges, the plan is approved, and method 4 builds it.
 
 **A real run:** label added at 3:00 pm, draft pull request open at 3:06 pm, with ten acceptance criteria, nine tasks and six open questions. No code changed.
@@ -195,7 +195,7 @@ For one-off goals there's a mission box: one sentence in, and it plans, research
 
 ![The mission panel in AI Office with one finished mission marked as passing QA](/img/guides/ai-office-mission.png)
 
-To see where every feature request is, the spec board lists them with their stage and an approve button.
+To see where every feature request is, the spec board lists them with their stage and an approve button (now only needed for the specs that still open as drafts).
 
 ![The spec board: one request with its stage, links to the spec, plan and pull request, and an approve button](/img/guides/ai-office-board.png)
 

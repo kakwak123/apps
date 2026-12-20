@@ -51,7 +51,7 @@ No code changes at this stage. Documents only.
 
 A cross-review script runs every 30 minutes. It asks a second AI (AGY) to review open, ready pull requests. **An AGY approval counts as my approval** (my decision, 2026-12-21), and the script then merges the pull request. The body says so in one line: `AGY 리뷰 승인 = 대표 승인 (2026-12-21 결정). 승인되면 머지되어 승인된 계획이 됩니다.`
 
-This covers specs, plans and normal agent pull requests only. A spec that needs money, an account, a live database migration, secrets or CI files, or a change to how SingTutor scores singing still opens as a draft, which the reviewer never sees, and waits for me. Build pull requests of those kinds also wait for me.
+This covers specs, plans and normal agent pull requests only. A spec that needs money, an account, a live database migration, secrets or CI files, or a change to how SingTutor scores singing still opens as a draft, which the reviewer never sees, and waits for me. *(Added 2026-12-21: the skill files in AI Office and the trading bot keep a draft for a scoring change too; see the list of what was read below.)* Build pull requests of those kinds also wait for me.
 
 If you want to look yourself, start with the **open questions**. These are the decisions the agent made for you because the issue didn't say. Then:
 
@@ -85,7 +85,7 @@ Create `.claude/skills/spec-from-issue/SKILL.md`. Cloud sessions load skills fro
 4. Branch from the development branch as `spec/<number>-<slug>`.
 5. Write the spec and the plan to fixed folders, with the open questions listed.
 6. Write no feature code.
-7. Open a pull request, ready for review (a draft only when it needs money, an account, a live database migration, secrets or CI files; in SingK also a change to scoring), and comment on the issue with the link.
+7. Open a pull request, ready for review (a draft only when it needs money, an account, a live database migration, secrets or CI files; in SingK, AI Office and the trading bot also a change to scoring), and comment on the issue with the link.
 8. Never merge or approve the pull request itself.
 
 ### B. Create the cloud task

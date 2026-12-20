@@ -63,7 +63,7 @@ flowchart TB
 
 | Part | Runs where | Job | Can it merge? |
 |---|---|---|---|
-| Spec agent | Claude cloud, started by a label on an issue | Reads the code, writes the spec and plan, opens a pull request ready for review (a draft only when it needs money, an account, a live database migration, secrets or CI files, or in SingK a change to scoring). Since 2026-12-21 the cross-reviewer's approval counts as mine. *(Corrected 2026-12-21: the list of draft cases here left out CI files and scoring changes, and the diagram above still showed me approving every spec pull request.)* | No |
+| Spec agent | Claude cloud, started by a label on an issue | Reads the code, writes the spec and plan, opens a pull request ready for review (a draft only when it needs money, an account, a live database migration, secrets or CI files, or in SingK, AI Office and the trading bot a change to scoring). Since 2026-12-21 the cross-reviewer's approval counts as mine. *(Corrected 2026-12-21: the list of draft cases here left out CI files and scoring changes, and the diagram above still showed me approving every spec pull request.)* | No |
 | Build agents | My PC, started by AI Office on a schedule | Implement one task from an approved plan, in their own worktree | No |
 | Interactive session | My PC, when I'm at the keyboard | Anything I direct by hand: investigations, one-off fixes, setup | No |
 | Reviewer | My PC, every half hour | A different model (Gemini) gives a short review of each open pull request, from the diff, the pull request text and the check results given inline. It explores no files and runs no tests, and has a daily cap because its plan is shared | Only when its conditions hold |

@@ -151,7 +151,7 @@ sequenceDiagram
 
    ![The cloud session's own summary: it opened a draft pull request with a spec and a nine-task plan and wrote no feature code](/img/guides/cloud-session.png)
 
-4. You get a pull request, ready for review, with the spec, the plan and a list of open questions. Since 2026-12-21 the cross-reviewer (AGY) reviews it, and its approval counts as mine. You can still read it and comment with what to change. A spec that needs money, an account, a live database migration, secrets or CI files, or a SingTutor scoring change still opens as a draft and waits for me to press **Ready for review**.
+4. You get a pull request, ready for review, with the spec, the plan and a list of open questions. Since 2026-12-21 the cross-reviewer (AGY) reviews it, and its approval counts as mine. You can still read it and comment with what to change. A spec that needs money, an account, a live database migration, secrets or CI files, or a SingTutor scoring change still opens as a draft and waits for me to press **Ready for review**. *(Added 2026-12-21: the skill files in AI Office and the trading bot keep a draft for a scoring change too.)*
 5. Once it merges, the plan is approved, and method 4 builds it.
 
 **A real run:** label added at 3:00 pm, draft pull request open at 3:06 pm, with ten acceptance criteria, nine tasks and six open questions. No code changed.

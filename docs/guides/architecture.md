@@ -41,7 +41,8 @@ flowchart TB
   me -- "writes" --> issue
   issue -- "label starts" --> specagent
   specagent -- "opens" --> specpr
-  me -- "reads, approves" --> specpr
+  review -- "approves (since 2026-12-21)" --> specpr
+  me -- "approves the ones opened as drafts" --> specpr
   specpr -- "merges into" --> plan
   office -- "runs" --> build
   scout -- "files at most two ideas" --> issue
@@ -62,11 +63,11 @@ flowchart TB
 
 | Part | Runs where | Job | Can it merge? |
 |---|---|---|---|
-| Spec agent | Claude cloud, started by a label on an issue | Reads the code, writes the spec and plan, opens a pull request ready for review (a draft only when it needs money, accounts, live migrations or secrets). Since 2026-12-21 the cross-reviewer's approval counts as mine | No |
+| Spec agent | Claude cloud, started by a label on an issue | Reads the code, writes the spec and plan, opens a pull request ready for review (a draft only when it needs money, an account, a live database migration, secrets or CI files, or in SingK, AI Office and the trading bot a change to scoring). Since 2026-12-21 the cross-reviewer's approval counts as mine. *(Corrected 2026-12-21: the list of draft cases here left out CI files and scoring changes, and the diagram above still showed me approving every spec pull request.)* | No |
 | Build agents | My PC, started by AI Office on a schedule | Implement one task from an approved plan, in their own worktree | No |
 | Interactive session | My PC, when I'm at the keyboard | Anything I direct by hand: investigations, one-off fixes, setup | No |
 | Reviewer | My PC, every half hour | A different model (Gemini) gives a short review of each open pull request, from the diff, the pull request text and the check results given inline. It explores no files and runs no tests, and has a daily cap because its plan is shared | Only when its conditions hold |
-| Weekly scout | My PC, an AI Office floor, once a week | Reads Reddit digest emails, Hacker News and official changelogs, writes a report, and files at most two ideas as `spec` issues. I approve before anything is built | No |
+| Weekly scout | My PC, an AI Office floor, once a week | Reads Reddit digest emails, Hacker News and official changelogs, writes a report, and files at most two ideas as `spec` issues. *(Corrected 2026-12-21: this said "I approve before anything is built". Since the decision of 2026-12-21 a `spec` issue from the scout goes down the same pipeline as any other, so the reviewer's approval is enough unless the spec opens as a draft. No scout idea has gone through the new flow yet.)* | No |
 | Nightly audit | My PC, once a night ("AGY Code Audit (nightly)") | Claude Opus, read-only, looks for claims with nothing behind them and opens fix pull requests | No |
 | Progress pages | This site, daily | Merged work summarised, the release checklist, and screenshots of the development builds of four of the six projects (AI Office and the trading bot have none). The screenshots are meant to be retaken weekly; so far there is one set, taken on 2026-12-14. *(Corrected 2026-12-18: this said "weekly screenshots of each app's development build run with test data".)* | No |
 | Me | Anywhere, phone included | Ideas, approvals, anything that costs money or can't be undone, promoting to main | Yes |
@@ -91,6 +92,8 @@ The gate above is how the app repositories work. The repository behind this site
 *Updated 2026-12-19:* #16 to #19 were not drafts either. The checks passed on each, and the reviewer approved each at its last commit before it merged (#17 and #19 after first asking for changes). The commit message of #19 said the daily update brought "fresh screenshots"; it changed no screenshots.
 
 *Updated 2026-12-20:* #20 and #21 were not drafts either. The check passed on each, and the reviewer approved each at its last commit before it merged (#21 after first asking for changes). The first commit of #21 said "fresh screenshots" again, and #21 changed no screenshots either: it touched seven Markdown files and no image. The first commits of #19 and #21 carry the same message body word for word: "Daily update from progress-publish.py: merged work this week, the release checklist, and fresh screenshots." No file named `progress-publish.py` is in this repository, and the script was not read for this note, so where that sentence comes from is not established here; what is established is that it appeared on both daily updates and was wrong both times. Merged commit messages are left as they are; this note is the correction. The review, check, commit-message and changed-file records in this note are on GitHub, not in this repository: they were read on 2026-12-20 from pull requests #16 to #21 (`gh pr view <number> --json isDraft,reviews,statusCheckRollup,commits,files`).
+
+*Updated 2026-12-21:* #22 to #24 were not drafts either. On #22 and #23 the check passed and the reviewer approved each at its last commit before it merged (both after first asking for changes). #24, which changed these guides to say the reviewer's approval counts as mine, merged with no review at all, 37 seconds after its only commit and about 50 seconds before its check finished (the check then passed). The first commit of #23 said "fresh screenshots" a third time, with the same message body as #19 and #21, and #23 changed no screenshots either: seven Markdown files and no image. The source of that sentence is now established: the script that rebuilds the progress pages, which runs on my PC and is not in this repository, writes it as a fixed commit message on every run, whether or not screenshots were taken. The same script takes screenshots only on Mondays unless told otherwise. That script has not been changed, so later daily updates will carry the sentence too until it is. Read on 2026-12-21 from pull requests #22 to #24 with the same `gh pr view` query, and from the script itself.
 :::
 
 ## Why it's shaped this way

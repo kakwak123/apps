@@ -15,7 +15,7 @@ AI Office is the screen I use to run a group of AI coding agents. It runs on my 
 - **Every change is a pull request.** A team's work goes to a branch, gets one short review from a different model, one reply from the team lead, and then merges into the project's development branch. Anything GitHub refuses, and anything I've said needs my approval, lands in an inbox for me to decide.
 - **Spend.** An estimate of what each team, mission and call cost, by day, with a daily limit that pauses automatic runs.
 - **Reports.** A short daily report per team: what was done and why that item was chosen. The merged work also feeds the daily [progress pages](/progress).
-- **The weekly scout.** One floor reads Reddit digest emails, Hacker News and official changelogs, writes a report, and files at most two ideas as `spec` issues. Nothing gets built until I approve one.
+- **The weekly scout.** One floor reads Reddit digest emails, Hacker News and official changelogs, writes a report, and files at most two ideas as `spec` issues. *(Corrected 2026-12-21: this said "Nothing gets built until I approve one". Since 2026-12-21 a reviewer agent's approval of the spec counts as mine, except for specs that open as drafts; see [the pipeline](/guides/spec-pipeline).)*
 
 ## The spec board
 

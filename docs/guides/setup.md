@@ -144,7 +144,7 @@ Each run is a normal cloud session. Open it from the task's history to read exac
 When you mark the draft ready and it merges, the plan on your development branch is approved.
 
 :::note How mine runs now
-Since 2026-12-21 my skill opens the spec pull request ready for review instead of as a draft, and a second AI's review approves it for me: a script asks it to review open, ready pull requests every 30 minutes and merges what it approves. Specs that need money, an account, a live database migration, secrets or CI files still open as drafts and wait for me. If you copy this, decide first which kinds of change you are willing to let a reviewer agent approve.
+Since 2026-12-21 my skill opens the spec pull request ready for review instead of as a draft, and a second AI's review approves it for me: a script asks it to review open, ready pull requests every 30 minutes and merges what it approves. Specs that need money, an account, a live database migration, secrets or CI files still open as drafts and wait for me (in SingK, AI Office and the trading bot, a change to scoring too; *added 2026-12-21*). If you copy this, decide first which kinds of change you are willing to let a reviewer agent approve.
 :::
 
 Give whatever does your building this rule at the top of its instructions:

@@ -1,34 +1,34 @@
 [
  {
-  "file": "coach-desktop.png",
+  "file": "coach-desktop.webp",
   "caption": "Coach: live advice for the current TFT game (sample board, gold and shop)"
  },
  {
-  "file": "coach-mobile.png",
+  "file": "coach-mobile.webp",
   "caption": "Coach: live advice for the current TFT game (sample board, gold and shop)"
  },
  {
-  "file": "tier-desktop.png",
+  "file": "tier-desktop.webp",
   "caption": "Tier list: team comps ranked by average placement from public MetaTFT stats"
  },
  {
-  "file": "tier-mobile.png",
+  "file": "tier-mobile.webp",
   "caption": "Tier list: team comps ranked by average placement from public MetaTFT stats"
  },
  {
-  "file": "emblems-desktop.png",
+  "file": "emblems-desktop.webp",
   "caption": "Emblems: the champions and comps that make best use of each trait emblem"
  },
  {
-  "file": "emblems-mobile.png",
+  "file": "emblems-mobile.webp",
   "caption": "Emblems: the champions and comps that make best use of each trait emblem"
  },
  {
-  "file": "artifacts-desktop.png",
+  "file": "artifacts-desktop.webp",
   "caption": "Artifacts: which champion to give each artifact item, from community guides"
  },
  {
-  "file": "artifacts-mobile.png",
+  "file": "artifacts-mobile.webp",
   "caption": "Artifacts: which champion to give each artifact item, from community guides"
  }
 ]

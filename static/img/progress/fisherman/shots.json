@@ -1,42 +1,34 @@
 [
  {
-  "file": "tonight-desktop.png",
+  "file": "tonight-desktop.webp",
   "caption": "Tonight: the best fishing windows for a chosen spot and target, scored from swell, tide and light"
  },
  {
-  "file": "tonight-mobile.png",
+  "file": "tonight-mobile.webp",
   "caption": "Tonight: the best fishing windows for a chosen spot and target, scored from swell, tide and light"
  },
  {
-  "file": "log-desktop.png",
+  "file": "log-desktop.webp",
   "caption": "Log & Share: post a catch or record a whole session, with your recent catches"
  },
  {
-  "file": "log-mobile.png",
+  "file": "log-mobile.webp",
   "caption": "Log & Share: post a catch or record a whole session, with your recent catches"
  },
  {
-  "file": "community-desktop.png",
-  "caption": "Feed: recent catches reported by other anglers nearby"
- },
- {
-  "file": "community-mobile.png",
-  "caption": "Feed: recent catches reported by other anglers nearby"
- },
- {
-  "file": "profile-desktop.png",
+  "file": "profile-desktop.webp",
   "caption": "You: your level, catch history and fishing sessions"
  },
  {
-  "file": "profile-mobile.png",
+  "file": "profile-mobile.webp",
   "caption": "You: your level, catch history and fishing sessions"
  },
  {
-  "file": "leaderboard-desktop.png",
+  "file": "leaderboard-desktop.webp",
   "caption": "Leaderboard: anglers ranked by points"
  },
  {
-  "file": "leaderboard-mobile.png",
+  "file": "leaderboard-mobile.webp",
   "caption": "Leaderboard: anglers ranked by points"
  }
 ]

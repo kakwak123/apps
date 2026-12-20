@@ -1,34 +1,34 @@
 [
  {
-  "file": "home-desktop.png",
+  "file": "home-desktop.webp",
   "caption": "Home: upload a singing recording; your songs and best scores so far"
  },
  {
-  "file": "home-mobile.png",
+  "file": "home-mobile.webp",
   "caption": "Home: upload a singing recording; your songs and best scores so far"
  },
  {
-  "file": "analyzing-desktop.png",
+  "file": "analyzing-desktop.webp",
   "caption": "Analysing: the recording is being measured (pitch, vibrato, breath support)"
  },
  {
-  "file": "analyzing-mobile.png",
+  "file": "analyzing-mobile.webp",
   "caption": "Analysing: the recording is being measured (pitch, vibrato, breath support)"
  },
  {
-  "file": "results-desktop.png",
+  "file": "results-desktop.webp",
   "caption": "Result: overall score and tier with per-skill scores for the take"
  },
  {
-  "file": "results-mobile.png",
+  "file": "results-mobile.webp",
   "caption": "Result: overall score and tier with per-skill scores for the take"
  },
  {
-  "file": "report-desktop.png",
+  "file": "report-desktop.webp",
   "caption": "Report: the sung pitch curve against the target notes, then the high-note report"
  },
  {
-  "file": "report-mobile.png",
+  "file": "report-mobile.webp",
   "caption": "Report: the sung pitch curve against the target notes, then the high-note report"
  }
 ]

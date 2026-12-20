@@ -188,7 +188,7 @@ flowchart TD
 2. On each run, the team lead plans the one task, a builder implements it in the team's own worktree, and the checks run.
 3. The system commits, pushes a branch and opens a pull request into the development branch.
 4. A reviewer from a different model gives it one short review; the lead answers once; it merges if the gate passes.
-5. Once a week the scout floor reads Reddit digest emails, Hacker News and official changelogs, writes a report and files at most two ideas as `spec` issues. I approve them before anything is built.
+5. Once a week the scout floor reads Reddit digest emails, Hacker News and official changelogs, writes a report and files at most two ideas as `spec` issues. *(Corrected 2026-12-21: this said "I approve them before anything is built". Since 2026-12-21 they go through method 3 like any other `spec` issue, so the reviewer agent's approval is enough unless the spec opens as a draft.)*
 6. Anything that needs a person lands in an inbox: a merge GitHub refused, or a kind of change I've said I want to approve.
 
 For one-off goals there's a mission box: one sentence in, and it plans, researches, designs, builds and checks without asking.

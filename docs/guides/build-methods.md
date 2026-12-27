@@ -160,7 +160,7 @@ sequenceDiagram
 
 ## 4. Scheduled teams in AI Office
 
-[AI Office](/ai-office) runs a team of agents per project on a schedule (nine floors: one per project, a community scout and a TFT helper). Each team has one standing order: approved plans first, then issues labelled "release prep" that need no owner decision, then the backlog. If a change is user-visible, the same pull request updates the project's docs site.
+[AI Office](/ai-office) runs a team of agents per project on a schedule (eleven team floors, labelled 2F to 12F: one per project, a community scout and a TFT helper). Each team has one standing order: approved plans first, then issues labelled "release prep" that need no owner decision, then the backlog. If a change is user-visible, the same pull request updates the project's docs site. *(Corrected 2026-12-28: this said "nine floors". The building grew to ten storeys on 2026-12-20 and twelve on 2026-12-22 (AI Office #185 and #194), and the team settings file read on 2026-12-28 lists eleven teams on floors 2F to 12F.)*
 
 ```mermaid
 flowchart TD
@@ -199,7 +199,7 @@ To see where every feature request is, the spec board lists them with their stag
 
 ![The spec board: one request with its stage, links to the spec, plan and pull request, and an approve button](/img/guides/ai-office-board.png)
 
-**Checking it on a phone.** Web screenshots with test data missed problems that beta testing on a real phone found: a backend that was down, test accounts in the feed, contradictory screens. So a user-visible change is now checked on a virtual Android phone against the real backend before review, and I beta-test on a real phone. The daily [progress pages](/progress) show the merged work, the release checklist and, for four of the six projects, screenshots of the development build. *(Corrected 2026-12-18: this said "weekly screenshots of each app's development build". The screenshots are meant to be retaken weekly, but so far there is one set, taken on 2026-12-14.)*
+**Checking it on a phone.** Web screenshots with test data missed problems that beta testing on a real phone found: a backend that was down, test accounts in the feed, contradictory screens. So a user-visible change is now checked on a virtual Android phone against the real backend before review, and I beta-test on a real phone. The daily [progress pages](/progress) show the merged work, the release checklist and, for four of the six projects, screenshots of the development build. *(Corrected 2026-12-18: this said "weekly screenshots of each app's development build". The screenshots are meant to be retaken weekly, but so far there is one set, taken on 2026-12-14.)* *(Corrected 2026-12-28: that set was replaced on 2026-12-21 in #26; the pages now show the 2026-12-21 screenshots, and no later set is in this repository.)*
 
 **Where it stops working:** the computer has to be on, and a daily spending limit pauses automatic runs when it's reached.
 

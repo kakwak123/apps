@@ -13,7 +13,7 @@ description: 모든 프로젝트의 진행 상황. AI 에이전트 팀이 일한
 | 프로젝트 | 이번 주 합쳐진 변경 | 출시 준비 | 자세히 |
 |---|---|---|---|
 | **Fishing Bucket**<br/>낚시 기록과 오늘 밤 조건을 한눈에 보는 앱 | 29건 | 0 / 9 | [보기](/progress/fisherman) |
-| **Tile Floor Designer**<br/>방 사진에 실제 타일을 입혀 보고 견적까지 내는 앱 | 70건 | 0 / 9 | [보기](/progress/tile) |
+| **Tile Floor Designer**<br/>방 사진에 실제 타일을 입혀 보고 견적까지 내는 것을 목표로 만드는 앱 (정정 2026-12-29: AI 렌더는 지금 mock, 타일 카탈로그는 샘플) | 70건 | 0 / 9 | [보기](/progress/tile) |
 | **SingK (가왕각)**<br/>노래를 녹음하면 실력 티어와 닮은 음색을 알려 주는 앱 | 35건 | 0 / 7 | [보기](/progress/singk) |
 | **TFT helper**<br/>전략 게임 TFT에서 매 라운드 무엇을 사고 어디에 둘지 알려 주는 데스크톱 도우미 | 40건 | - | [보기](/progress/tft) |
 | **AI Office**<br/>이 프로젝트들을 만드는 AI 에이전트 팀들의 관제실 | 58건 | - | [보기](/progress/ai-office) |
